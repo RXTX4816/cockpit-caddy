@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Łączenie z Caddy…",
-    "tools": "Narzędzia"
+    "tools": "Narzędzia",
+    "connection": "Połączenie"
   },
   "service": {
     "running": "Działa",
@@ -586,7 +587,7 @@
     "proxy_list": "Lista proxy",
     "caddyfile": "Caddyfile",
     "logs": "Logi",
-    "settings": "Ustawienia"
+    "settings": "Opcje globalne"
   },
   "migration": {
     "banner_title": "Przenieś Caddyfile do conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Nie można odczytać certyfikatu"
   },
   "admin_address": {
-    "title": "Adres Admin API",
+    "title": "Połączenie wtyczki",
     "storage_note": "Te ustawienia są zapisywane w pamięci lokalnej przeglądarki — dotyczą tylko tej przeglądarki i nie są udostępniane innym użytkownikom ani przeglądarkom.",
     "tcp_label": "Adres TCP",
     "tcp_help": "Host i port Admin API Caddy (domyślnie: http://127.0.0.1:2019)",

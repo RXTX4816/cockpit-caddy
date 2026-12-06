@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "מתחבר ל-Caddy…",
-    "tools": "כלים"
+    "tools": "כלים",
+    "connection": "חיבור"
   },
   "service": {
     "running": "פועל",
@@ -586,7 +587,7 @@
     "proxy_list": "רשימת פרוקסי",
     "caddyfile": "Caddyfile",
     "logs": "יומנים",
-    "settings": "הגדרות"
+    "settings": "אפשרויות גלובליות"
   },
   "migration": {
     "banner_title": "העברת ה-Caddyfile ל-conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "לא ניתן לקרוא את התעודה"
   },
   "admin_address": {
-    "title": "כתובת ה-Admin API",
+    "title": "חיבור התוסף",
     "storage_note": "ההגדרות האלה נשמרות באחסון המקומי של הדפדפן — הן חלות רק על הדפדפן הזה ולא משותפות עם משתמשים או דפדפנים אחרים.",
     "tcp_label": "כתובת TCP",
     "tcp_help": "המארח והפורט של ה-Admin API של Caddy (ברירת מחדל: http://127.0.0.1:2019)",

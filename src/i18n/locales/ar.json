@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "جارٍ الاتصال بـ Caddy…",
-    "tools": "الأدوات"
+    "tools": "الأدوات",
+    "connection": "الاتصال"
   },
   "service": {
     "running": "قيد التشغيل",
@@ -586,7 +587,7 @@
     "proxy_list": "قائمة الوكلاء",
     "caddyfile": "Caddyfile",
     "logs": "السجلات",
-    "settings": "الإعدادات"
+    "settings": "الخيارات العامة"
   },
   "migration": {
     "banner_title": "ترحيل Caddyfile إلى conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "تعذّرت قراءة الشهادة"
   },
   "admin_address": {
-    "title": "عنوان Admin API",
+    "title": "اتصال الإضافة",
     "storage_note": "تُحفظ هذه الإعدادات في التخزين المحلي لمتصفحك — وتنطبق على هذا المتصفح فقط ولا تُشارك مع مستخدمين أو متصفحات أخرى.",
     "tcp_label": "عنوان TCP",
     "tcp_help": "مضيف ومنفذ Admin API الخاصة بـ Caddy (الافتراضي: http://127.0.0.1:2019)",

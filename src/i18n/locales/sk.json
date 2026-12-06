@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Pripája sa k Caddy…",
-    "tools": "Nástroje"
+    "tools": "Nástroje",
+    "connection": "Pripojenie"
   },
   "service": {
     "running": "Beží",
@@ -586,7 +587,7 @@
     "proxy_list": "Zoznam proxy",
     "caddyfile": "Caddyfile",
     "logs": "Logy",
-    "settings": "Nastavenia"
+    "settings": "Globálne voľby"
   },
   "migration": {
     "banner_title": "Presunúť Caddyfile do conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Certifikát sa nedá prečítať"
   },
   "admin_address": {
-    "title": "Adresa Admin API",
+    "title": "Pripojenie doplnku",
     "storage_note": "Tieto nastavenia sa ukladajú do lokálneho úložiska prehliadača — platia len pre tento prehliadač a nezdieľajú sa s inými používateľmi ani prehliadačmi.",
     "tcp_label": "Adresa TCP",
     "tcp_help": "Hostiteľ a port Admin API Caddy (predvolené: http://127.0.0.1:2019)",

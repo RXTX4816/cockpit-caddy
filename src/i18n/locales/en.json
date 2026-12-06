@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Connecting to Caddy…",
-    "tools": "Tools"
+    "tools": "Tools",
+    "connection": "Connection"
   },
   "service": {
     "running": "Running",
@@ -560,7 +561,7 @@
     "empty": "No log entries yet.",
     "no_matches": "No log lines match your search.",
     "load_failed": "Failed to load logs",
-    "container_not_configured": "Caddy is running externally. Set a container name in Admin API Address settings (gear icon) to view its logs.",
+    "container_not_configured": "Caddy is running externally. Set a container name in the Plugin connection dialog (Connection button) to view its logs.",
     "search_placeholder": "Search logs…",
     "tab_all": "All",
     "tab_caddy": "Caddy",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxy List",
     "caddyfile": "Caddyfile",
     "logs": "Logs",
-    "settings": "Settings"
+    "settings": "Global options"
   },
   "migration": {
     "banner_title": "Migrate Caddyfile to conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Could not read the certificate"
   },
   "admin_address": {
-    "title": "Admin API Address",
+    "title": "Plugin connection",
     "storage_note": "These settings are saved in your browser's local storage — they apply only to this browser and are not shared with other users or browsers.",
     "tcp_label": "TCP address",
     "tcp_help": "Host and port of the Caddy Admin API (default: http://127.0.0.1:2019)",

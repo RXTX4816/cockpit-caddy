@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Se conectează la Caddy…",
-    "tools": "Instrumente"
+    "tools": "Instrumente",
+    "connection": "Conexiune"
   },
   "service": {
     "running": "Rulează",
@@ -586,7 +587,7 @@
     "proxy_list": "Listă proxy",
     "caddyfile": "Caddyfile",
     "logs": "Jurnale",
-    "settings": "Setări"
+    "settings": "Opțiuni globale"
   },
   "migration": {
     "banner_title": "Migrează Caddyfile în conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Certificatul nu a putut fi citit"
   },
   "admin_address": {
-    "title": "Adresa Admin API",
+    "title": "Conexiunea pluginului",
     "storage_note": "Aceste setări sunt salvate în stocarea locală a browserului — se aplică doar acestui browser și nu sunt partajate cu alți utilizatori sau browsere.",
     "tcp_label": "Adresă TCP",
     "tcp_help": "Gazda și portul Admin API Caddy (implicit: http://127.0.0.1:2019)",

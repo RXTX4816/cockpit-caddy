@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Caddy'ye bağlanılıyor…",
-    "tools": "Araçlar"
+    "tools": "Araçlar",
+    "connection": "Bağlantı"
   },
   "service": {
     "running": "Çalışıyor",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxy listesi",
     "caddyfile": "Caddyfile",
     "logs": "Günlükler",
-    "settings": "Ayarlar"
+    "settings": "Genel seçenekler"
   },
   "migration": {
     "banner_title": "Caddyfile'ı conf.d'ye taşı",
@@ -937,7 +938,7 @@
     "cert_load_error": "Sertifika okunamadı"
   },
   "admin_address": {
-    "title": "Admin API adresi",
+    "title": "Eklenti bağlantısı",
     "storage_note": "Bu ayarlar tarayıcınızın yerel depolamasına kaydedilir — yalnızca bu tarayıcı için geçerlidir ve başka kullanıcılar ya da tarayıcılarla paylaşılmaz.",
     "tcp_label": "TCP adresi",
     "tcp_help": "Caddy Admin API'nin ana bilgisayarı ve bağlantı noktası (varsayılan: http://127.0.0.1:2019)",

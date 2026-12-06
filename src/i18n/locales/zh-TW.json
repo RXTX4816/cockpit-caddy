@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "正在連線至 Caddy…",
-    "tools": "工具"
+    "tools": "工具",
+    "connection": "連線"
   },
   "service": {
     "running": "執行中",
@@ -586,7 +587,7 @@
     "proxy_list": "代理清單",
     "caddyfile": "Caddyfile",
     "logs": "記錄",
-    "settings": "設定"
+    "settings": "全域選項"
   },
   "migration": {
     "banner_title": "將 Caddyfile 移轉至 conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "無法讀取憑證"
   },
   "admin_address": {
-    "title": "Admin API 位址",
+    "title": "外掛程式連線",
     "storage_note": "這些設定儲存在瀏覽器的本機儲存空間——只對此瀏覽器生效，不會與其他使用者或瀏覽器共用。",
     "tcp_label": "TCP 位址",
     "tcp_help": "Caddy Admin API 的主機與連接埠（預設：http://127.0.0.1:2019）",

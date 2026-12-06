@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Menghubungkan ke Caddy…",
-    "tools": "Alat"
+    "tools": "Alat",
+    "connection": "Koneksi"
   },
   "service": {
     "running": "Berjalan",
@@ -586,7 +587,7 @@
     "proxy_list": "Daftar proxy",
     "caddyfile": "Caddyfile",
     "logs": "Log",
-    "settings": "Pengaturan"
+    "settings": "Opsi global"
   },
   "migration": {
     "banner_title": "Migrasikan Caddyfile ke conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Sertifikat tidak dapat dibaca"
   },
   "admin_address": {
-    "title": "Alamat Admin API",
+    "title": "Koneksi plugin",
     "storage_note": "Pengaturan ini disimpan di penyimpanan lokal peramban — hanya berlaku untuk peramban ini dan tidak dibagikan ke pengguna atau peramban lain.",
     "tcp_label": "Alamat TCP",
     "tcp_help": "Host dan port Admin API Caddy (bawaan: http://127.0.0.1:2019)",

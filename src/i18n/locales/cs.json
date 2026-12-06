@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Připojování ke Caddy…",
-    "tools": "Nástroje"
+    "tools": "Nástroje",
+    "connection": "Připojení"
   },
   "service": {
     "running": "Běží",
@@ -586,7 +587,7 @@
     "proxy_list": "Seznam proxy",
     "caddyfile": "Caddyfile",
     "logs": "Logy",
-    "settings": "Nastavení"
+    "settings": "Globální volby"
   },
   "migration": {
     "banner_title": "Přesunout Caddyfile do conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Certifikát nelze přečíst"
   },
   "admin_address": {
-    "title": "Adresa Admin API",
+    "title": "Připojení doplňku",
     "storage_note": "Tato nastavení se ukládají do místního úložiště prohlížeče — platí jen pro tento prohlížeč a nesdílejí se s jinými uživateli ani prohlížeči.",
     "tcp_label": "Adresa TCP",
     "tcp_help": "Hostitel a port Admin API Caddy (výchozí: http://127.0.0.1:2019)",

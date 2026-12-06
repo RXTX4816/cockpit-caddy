@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Caddy に接続しています…",
-    "tools": "ツール"
+    "tools": "ツール",
+    "connection": "接続"
   },
   "service": {
     "running": "実行中",
@@ -586,7 +587,7 @@
     "proxy_list": "プロキシ一覧",
     "caddyfile": "Caddyfile",
     "logs": "ログ",
-    "settings": "設定"
+    "settings": "グローバルオプション"
   },
   "migration": {
     "banner_title": "Caddyfile を conf.d に移行",
@@ -937,7 +938,7 @@
     "cert_load_error": "証明書を読み込めませんでした"
   },
   "admin_address": {
-    "title": "Admin API アドレス",
+    "title": "プラグインの接続",
     "storage_note": "これらの設定はブラウザーのローカルストレージに保存されます。このブラウザーでのみ有効で、ほかのユーザーやブラウザーとは共有されません。",
     "tcp_label": "TCP アドレス",
     "tcp_help": "Caddy Admin API のホストとポート（既定: http://127.0.0.1:2019）",

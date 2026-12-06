@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "正在连接 Caddy…",
-    "tools": "工具"
+    "tools": "工具",
+    "connection": "连接"
   },
   "service": {
     "running": "运行中",
@@ -586,7 +587,7 @@
     "proxy_list": "代理列表",
     "caddyfile": "Caddyfile",
     "logs": "日志",
-    "settings": "设置"
+    "settings": "全局选项"
   },
   "migration": {
     "banner_title": "将 Caddyfile 迁移到 conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "无法读取证书"
   },
   "admin_address": {
-    "title": "Admin API 地址",
+    "title": "插件连接",
     "storage_note": "这些设置保存在浏览器的本地存储中——仅对此浏览器生效，不会与其他用户或浏览器共享。",
     "tcp_label": "TCP 地址",
     "tcp_help": "Caddy Admin API 的主机和端口（默认：http://127.0.0.1:2019）",

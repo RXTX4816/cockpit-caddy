@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Подключение к Caddy…",
-    "tools": "Инструменты"
+    "tools": "Инструменты",
+    "connection": "Подключение"
   },
   "service": {
     "running": "Работает",
@@ -586,7 +587,7 @@
     "proxy_list": "Список прокси",
     "caddyfile": "Caddyfile",
     "logs": "Журналы",
-    "settings": "Настройки"
+    "settings": "Глобальные параметры"
   },
   "migration": {
     "banner_title": "Перенести Caddyfile в conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Не удалось прочитать сертификат"
   },
   "admin_address": {
-    "title": "Адрес Admin API",
+    "title": "Подключение плагина",
     "storage_note": "Эти настройки хранятся в локальном хранилище браузера — они действуют только в этом браузере и не передаются другим пользователям или браузерам.",
     "tcp_label": "TCP-адрес",
     "tcp_help": "Хост и порт Admin API Caddy (по умолчанию: http://127.0.0.1:2019)",

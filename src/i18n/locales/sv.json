@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Ansluter till Caddy…",
-    "tools": "Verktyg"
+    "tools": "Verktyg",
+    "connection": "Anslutning"
   },
   "service": {
     "running": "Körs",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxylista",
     "caddyfile": "Caddyfile",
     "logs": "Loggar",
-    "settings": "Inställningar"
+    "settings": "Globala alternativ"
   },
   "migration": {
     "banner_title": "Migrera Caddyfile till conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Certifikatet kunde inte läsas"
   },
   "admin_address": {
-    "title": "Adress till Admin API",
+    "title": "Tilläggets anslutning",
     "storage_note": "De här inställningarna sparas i webbläsarens lokala lagring — de gäller bara den här webbläsaren och delas inte med andra användare eller webbläsare.",
     "tcp_label": "TCP-adress",
     "tcp_help": "Värd och port för Caddys Admin API (standard: http://127.0.0.1:2019)",

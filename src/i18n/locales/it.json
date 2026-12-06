@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Connessione a Caddy…",
-    "tools": "Strumenti"
+    "tools": "Strumenti",
+    "connection": "Connessione"
   },
   "service": {
     "running": "In esecuzione",
@@ -586,7 +587,7 @@
     "proxy_list": "Elenco proxy",
     "caddyfile": "Caddyfile",
     "logs": "Log",
-    "settings": "Impostazioni"
+    "settings": "Opzioni globali"
   },
   "migration": {
     "banner_title": "Migra il Caddyfile in conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Impossibile leggere il certificato"
   },
   "admin_address": {
-    "title": "Indirizzo dell'Admin API",
+    "title": "Connessione del plugin",
     "storage_note": "Queste impostazioni vengono salvate nello storage locale del browser: valgono solo per questo browser e non sono condivise con altri utenti o browser.",
     "tcp_label": "Indirizzo TCP",
     "tcp_help": "Host e porta dell'Admin API di Caddy (predefinito: http://127.0.0.1:2019)",

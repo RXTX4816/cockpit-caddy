@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Caddy에 연결하는 중…",
-    "tools": "도구"
+    "tools": "도구",
+    "connection": "연결"
   },
   "service": {
     "running": "실행 중",
@@ -586,7 +587,7 @@
     "proxy_list": "프록시 목록",
     "caddyfile": "Caddyfile",
     "logs": "로그",
-    "settings": "설정"
+    "settings": "전역 옵션"
   },
   "migration": {
     "banner_title": "Caddyfile을 conf.d로 마이그레이션",
@@ -937,7 +938,7 @@
     "cert_load_error": "인증서를 읽을 수 없습니다"
   },
   "admin_address": {
-    "title": "Admin API 주소",
+    "title": "플러그인 연결",
     "storage_note": "이 설정은 브라우저의 로컬 저장소에 저장됩니다. 이 브라우저에만 적용되며 다른 사용자나 브라우저와 공유되지 않습니다.",
     "tcp_label": "TCP 주소",
     "tcp_help": "Caddy Admin API의 호스트와 포트(기본값: http://127.0.0.1:2019)",

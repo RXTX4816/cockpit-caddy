@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Yhdistetään Caddyyn…",
-    "tools": "Työkalut"
+    "tools": "Työkalut",
+    "connection": "Yhteys"
   },
   "service": {
     "running": "Käynnissä",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxyluettelo",
     "caddyfile": "Caddyfile",
     "logs": "Lokit",
-    "settings": "Asetukset"
+    "settings": "Yleisasetukset"
   },
   "migration": {
     "banner_title": "Siirrä Caddyfile hakemistoon conf.d",
@@ -937,7 +938,7 @@
     "cert_load_error": "Varmennetta ei voitu lukea"
   },
   "admin_address": {
-    "title": "Admin API:n osoite",
+    "title": "Liitännäisen yhteys",
     "storage_note": "Nämä asetukset tallennetaan selaimen paikalliseen tallennustilaan — ne koskevat vain tätä selainta eikä niitä jaeta muille käyttäjille tai selaimille.",
     "tcp_label": "TCP-osoite",
     "tcp_help": "Caddyn Admin API:n isäntä ja portti (oletus: http://127.0.0.1:2019)",
