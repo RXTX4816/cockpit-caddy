@@ -61,6 +61,11 @@ export function setAdminAddress(tcp: string, socket: string): void {
 
 let transport: Transport | null = null;
 
+/** Where this browser's plugin reaches the admin API now: the socket if it fell back to it, else TCP. */
+export function currentAdminAddress(): string {
+  return transport === "unix" ? unixSocket : tcpBase;
+}
+
 // Whether Caddy is installed as a local systemd service. Kept current by
 // useCaddyStatus's poll — false means Caddy is only reachable via the Admin API
 // (e.g. running in a container), so local `caddy`/`systemctl` calls are skipped

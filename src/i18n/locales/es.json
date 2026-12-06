@@ -844,6 +844,8 @@
     "default_bind_help": "Direcciones separadas por espacios en las que escuchan los sitios sin opción bind.",
     "ocsp_stapling_off": "Desactivar OCSP stapling",
     "admin_title": "Punto de acceso de administración",
+    "admin_connects": "El plugin se conecta mediante {{address}} (este navegador)",
+    "admin_connects_change": "Cambiar…",
     "admin_address": "Dirección de administración",
     "admin_address_help": "Dónde escucha la API de administración de Caddy, como en el Caddyfile, p. ej. localhost:2019 o unix//run/caddy/admin.socket. En la próxima recarga, el plugin espera hasta 10 segundos a que responda la nueva dirección y luego la usa; si no responde, restaura el Caddyfile anterior.",
     "admin_origins": "Orígenes permitidos",

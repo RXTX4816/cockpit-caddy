@@ -844,6 +844,8 @@
     "default_bind_help": "Adressen gescheiden door spaties waarop sites zonder bind-optie luisteren.",
     "ocsp_stapling_off": "OCSP-stapling uitschakelen",
     "admin_title": "Beheereindpunt",
+    "admin_connects": "De plug-in verbindt via {{address}} (deze browser)",
+    "admin_connects_change": "Wijzigen…",
     "admin_address": "Beheeradres",
     "admin_address_help": "Waar de beheer-API van Caddy luistert, zoals in de Caddyfile, bijv. localhost:2019 of unix//run/caddy/admin.socket. Bij de volgende herlaadbeurt wacht de plugin tot 10 seconden tot het nieuwe adres antwoordt en gebruikt het dan; zonder antwoord zet hij de vorige Caddyfile terug.",
     "admin_origins": "Toegestane origins",

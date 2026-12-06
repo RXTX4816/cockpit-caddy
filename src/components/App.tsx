@@ -222,7 +222,7 @@ function AppInner() {
               </Tab>
               <Tab eventKey={3} title={<TabTitleText>{t("tabs.settings")}</TabTitleText>}>
                 <PageSection hasBodyWrapper={false}>
-                  <GlobalOptionsTab unmanaged={unmanaged} />
+                  <GlobalOptionsTab unmanaged={unmanaged} onChangeConnection={() => modals.open("adminAddress")} />
                   <SnippetsSection />
                 </PageSection>
               </Tab>

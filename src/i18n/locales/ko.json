@@ -844,6 +844,8 @@
     "default_bind_help": "bind 옵션이 없는 사이트가 수신하는 주소(공백으로 구분)입니다.",
     "ocsp_stapling_off": "OCSP stapling 끄기",
     "admin_title": "관리 엔드포인트",
+    "admin_connects": "플러그인은 {{address}}을(를) 통해 연결합니다(이 브라우저)",
+    "admin_connects_change": "변경…",
     "admin_address": "관리 주소",
     "admin_address_help": "Caddy 관리 API가 수신하는 곳으로, Caddyfile과 같이 씁니다(예: localhost:2019, unix//run/caddy/admin.socket). 다음 다시 불러오기 때 플러그인은 새 주소가 응답할 때까지 최대 10초 기다린 뒤 그 주소를 씁니다. 응답이 없으면 이전 Caddyfile을 되돌립니다.",
     "admin_origins": "허용된 오리진",

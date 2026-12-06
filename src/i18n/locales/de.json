@@ -844,6 +844,8 @@
     "default_bind_help": "Durch Leerzeichen getrennte Adressen, auf denen Sites ohne bind-Option lauschen.",
     "ocsp_stapling_off": "OCSP-Stapling ausschalten",
     "admin_title": "Admin-Endpunkt",
+    "admin_connects": "Das Plugin verbindet sich über {{address}} (dieser Browser)",
+    "admin_connects_change": "Ändern…",
     "admin_address": "Admin-Adresse",
     "admin_address_help": "Wo Caddys Admin-API lauscht, wie im Caddyfile, z. B. localhost:2019 oder unix//run/caddy/admin.socket. Beim nächsten Neuladen wartet das Plugin bis zu 10 Sekunden, bis die neue Adresse antwortet, und nutzt sie dann; ohne Antwort stellt es das vorherige Caddyfile wieder her.",
     "admin_origins": "Erlaubte Origins",

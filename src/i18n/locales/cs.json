@@ -844,6 +844,8 @@
     "default_bind_help": "Adresy oddělené mezerami, na kterých poslouchají weby bez volby bind.",
     "ocsp_stapling_off": "Vypnout OCSP stapling",
     "admin_title": "Administrační rozhraní",
+    "admin_connects": "Plugin se připojuje přes {{address}} (tento prohlížeč)",
+    "admin_connects_change": "Změnit…",
     "admin_address": "Adresa administrace",
     "admin_address_help": "Kde naslouchá administrační API Caddy, zapsané jako v Caddyfile, např. localhost:2019 nebo unix//run/caddy/admin.socket. Při příštím načtení plugin čeká až 10 sekund, než nová adresa odpoví, a pak ji použije; bez odpovědi obnoví předchozí Caddyfile.",
     "admin_origins": "Povolené originy",

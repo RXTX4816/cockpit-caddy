@@ -1,7 +1,7 @@
-import { Checkbox, FormGroup, FormHelperText, HelperText, HelperTextItem, TextInput } from "@patternfly/react-core";
+import { Button, Checkbox, FormGroup, FormHelperText, HelperText, HelperTextItem, TextInput } from "@patternfly/react-core";
 import { Notice } from "./Notice";
 import { useTranslation } from "react-i18next";
-import type { GlobalOptions } from "../api";
+import { currentAdminAddress, type GlobalOptions } from "../api";
 
 /** The form's view of the `admin` option of #330. */
 export interface GlobalAdminValues {
@@ -36,15 +36,21 @@ interface Props {
   isDisabled?: boolean;
   /** Caddy isn't the local service: the plugin doesn't own its Caddyfile, so this is read-only. */
   isReadOnly?: boolean;
+  /** Opens the Plugin connection dialog. */
+  onChangeConnection?: () => void;
 }
 
-export function GlobalAdminFields({ value, onChange, isDisabled, isReadOnly }: Props) {
+export function GlobalAdminFields({ value, onChange, isDisabled, isReadOnly, onChangeConnection }: Props) {
   const { t } = useTranslation();
   const set = <K extends keyof GlobalAdminValues>(key: K, v: GlobalAdminValues[K]) => onChange({ ...value, [key]: v });
   const off = isDisabled || isReadOnly || value.off;
 
   return (
     <>
+      <p style={{ marginBottom: "var(--pf-t--global--spacer--md)" }}>
+        {t("global_opts.admin_connects", { address: currentAdminAddress() })}
+        {onChangeConnection && <> — <Button variant="link" isInline onClick={onChangeConnection}>{t("global_opts.admin_connects_change")}</Button></>}
+      </p>
       {isReadOnly && <Notice variant="info" title={t("global_opts.admin_read_only")} />}
       {value.off && !isReadOnly && <Notice variant="warning" title={t("global_opts.admin_off_kept")} />}
 

@@ -844,6 +844,8 @@
     "default_bind_help": "Adresy oddzielone spacjami, na których nasłuchują witryny bez opcji bind.",
     "ocsp_stapling_off": "Wyłącz OCSP stapling",
     "admin_title": "Punkt końcowy administracji",
+    "admin_connects": "Wtyczka łączy się przez {{address}} (ta przeglądarka)",
+    "admin_connects_change": "Zmień…",
     "admin_address": "Adres administracji",
     "admin_address_help": "Gdzie nasłuchuje API administracyjne Caddy, zapisane jak w Caddyfile, np. localhost:2019 lub unix//run/caddy/admin.socket. Przy następnym przeładowaniu wtyczka czeka do 10 sekund na odpowiedź nowego adresu i potem go używa; bez odpowiedzi przywraca poprzedni Caddyfile.",
     "admin_origins": "Dozwolone originy",

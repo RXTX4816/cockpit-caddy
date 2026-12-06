@@ -844,6 +844,8 @@
     "default_bind_help": "bind seçeneği olmayan sitelerin dinlediği, boşlukla ayrılmış adresler.",
     "ocsp_stapling_off": "OCSP stapling'i kapat",
     "admin_title": "Yönetim uç noktası",
+    "admin_connects": "Eklenti {{address}} üzerinden bağlanır (bu tarayıcı)",
+    "admin_connects_change": "Değiştir…",
     "admin_address": "Yönetim adresi",
     "admin_address_help": "Caddy yönetim API'sinin dinlediği yer, Caddyfile'daki gibi, örn. localhost:2019 veya unix//run/caddy/admin.socket. Bir sonraki yeniden yüklemede eklenti yeni adresin yanıt vermesi için 10 saniyeye kadar bekler ve sonra onu kullanır; yanıt yoksa önceki Caddyfile'ı geri yükler.",
     "admin_origins": "İzin verilen originler",

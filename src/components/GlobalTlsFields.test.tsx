@@ -88,3 +88,13 @@ describe("GlobalAdminFields values (#330)", () => {
     expect(screen.getByText(/doesn't own its Caddyfile/)).toBeTruthy();
   });
 });
+
+describe("GlobalAdminFields connection link (#379)", () => {
+  it("shows where the plugin connects and opens the connection dialog", () => {
+    const open = vi.fn();
+    render(<GlobalAdminFields value={globalAdminToValues({})} onChange={() => {}} isReadOnly onChangeConnection={open} />);
+    expect(screen.getByText(/127\.0\.0\.1:2019/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /change|global_opts\.admin_connects_change/i }));
+    expect(open).toHaveBeenCalledOnce();
+  });
+});

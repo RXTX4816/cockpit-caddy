@@ -844,6 +844,8 @@
     "default_bind_help": "Mellanslagsavgränsade adresser som webbplatser utan bind-alternativ lyssnar på.",
     "ocsp_stapling_off": "Stäng av OCSP stapling",
     "admin_title": "Adminändpunkt",
+    "admin_connects": "Tillägget ansluter via {{address}} (den här webbläsaren)",
+    "admin_connects_change": "Ändra…",
     "admin_address": "Adminadress",
     "admin_address_help": "Var Caddys administrations-API lyssnar, som i Caddyfile, t.ex. localhost:2019 eller unix//run/caddy/admin.socket. Vid nästa omladdning väntar tillägget upp till 10 sekunder på att den nya adressen svarar och använder den sedan; utan svar återställs den tidigare Caddyfile.",
     "admin_origins": "Tillåtna origins",

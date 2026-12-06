@@ -844,6 +844,8 @@
     "default_bind_help": "כתובות מופרדות ברווחים שאתרים ללא אפשרות bind מאזינים להן.",
     "ocsp_stapling_off": "כבה OCSP stapling",
     "admin_title": "נקודת קצה לניהול",
+    "admin_connects": "התוסף מתחבר דרך {{address}} (הדפדפן הזה)",
+    "admin_connects_change": "שינוי…",
     "admin_address": "כתובת ניהול",
     "admin_address_help": "היכן ממשק הניהול של Caddy מאזין, כמו ב-Caddyfile, למשל localhost:2019 או unix//run/caddy/admin.socket. בטעינה הבאה התוסף ממתין עד 10 שניות שהכתובת החדשה תענה ואז משתמש בה; אם אין תשובה הוא משחזר את ה-Caddyfile הקודם.",
     "admin_origins": "מקורות מותרים",

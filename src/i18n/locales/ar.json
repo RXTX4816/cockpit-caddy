@@ -844,6 +844,8 @@
     "default_bind_help": "عناوين مفصولة بمسافات تستمع عليها المواقع التي بلا خيار bind.",
     "ocsp_stapling_off": "إيقاف OCSP stapling",
     "admin_title": "نقطة نهاية الإدارة",
+    "admin_connects": "يتصل المكوّن الإضافي عبر {{address}} (هذا المتصفح)",
+    "admin_connects_change": "تغيير…",
     "admin_address": "عنوان الإدارة",
     "admin_address_help": "المكان الذي تستمع عليه واجهة إدارة Caddy، كما في Caddyfile، مثل localhost:2019 أو unix//run/caddy/admin.socket. عند إعادة التحميل التالية تنتظر الإضافة حتى 10 ثوانٍ لكي يجيب العنوان الجديد ثم تستخدمه؛ وإن لم يُجب تعيد ملف Caddyfile السابق.",
     "admin_origins": "المصادر المسموحة",

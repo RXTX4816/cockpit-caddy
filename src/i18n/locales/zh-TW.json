@@ -844,6 +844,8 @@
     "default_bind_help": "以空格分隔的位址,未設定 bind 選項的網站會在這些位址上監聽。",
     "ocsp_stapling_off": "關閉 OCSP stapling",
     "admin_title": "管理端點",
+    "admin_connects": "外掛程式透過 {{address}} 連線(此瀏覽器)",
+    "admin_connects_change": "變更…",
     "admin_address": "管理位址",
     "admin_address_help": "Caddy 管理 API 的監聽位置,寫法同 Caddyfile,例如 localhost:2019 或 unix//run/caddy/admin.socket。下次重新載入時,外掛最多等待 10 秒讓新位址回應,然後改用它;若無回應,則還原先前的 Caddyfile。",
     "admin_origins": "允許的來源",

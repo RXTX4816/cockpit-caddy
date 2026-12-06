@@ -844,6 +844,8 @@
     "default_bind_help": "Адреса через пробел, на которых слушают сайты без параметра bind.",
     "ocsp_stapling_off": "Отключить OCSP stapling",
     "admin_title": "Административная точка",
+    "admin_connects": "Плагин подключается через {{address}} (этот браузер)",
+    "admin_connects_change": "Изменить…",
     "admin_address": "Административный адрес",
     "admin_address_help": "Где слушает API администрирования Caddy, как в Caddyfile, например localhost:2019 или unix//run/caddy/admin.socket. При следующей перезагрузке плагин до 10 секунд ждёт ответа нового адреса и затем переключается на него; без ответа он восстанавливает прежний Caddyfile.",
     "admin_origins": "Разрешённые origin",
