@@ -364,7 +364,7 @@ export type SettingsTab = 'Core' | 'TLS & ACME' | 'Logging & metrics' | 'Proxy h
 
 /** The Settings tab's own panel, so its buttons never match the toolbar's or a toast's. */
 export function settingsPanel(page: Page): Locator {
-  return page.getByRole('tabpanel', { name: 'Settings', exact: true });
+  return page.getByRole('tabpanel', { name: 'Global options', exact: true });
 }
 
 /**
@@ -375,7 +375,7 @@ export function settingsPanel(page: Page): Locator {
 export async function openSettingsTab(page: Page, tab: SettingsTab): Promise<void> {
   const banner = page.getByRole('link', { name: /continue on my own risk/i });
   if (await banner.isVisible().catch(() => false)) await banner.click();
-  await page.getByRole('tab', { name: 'Settings', exact: true }).click();
+  await page.getByRole('tab', { name: 'Global options', exact: true }).click();
   const name = new RegExp(`^${tab.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
   await settingsPanel(page).getByRole('tab', { name }).click();
   await settingsPanel(page).getByRole('tabpanel', { name }).waitFor({ state: 'visible', timeout: 10000 });

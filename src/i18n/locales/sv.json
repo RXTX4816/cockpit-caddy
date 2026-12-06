@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Ansluter till Caddy…",
-    "tools": "Verktyg"
+    "tools": "Verktyg",
+    "connection": "Anslutning"
   },
   "service": {
     "running": "Körs",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxylista",
     "caddyfile": "Caddyfile",
     "logs": "Loggar",
-    "settings": "Inställningar"
+    "settings": "Globala alternativ"
   },
   "migration": {
     "banner_title": "Migrera Caddyfile till conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "Mellanslagsavgränsade adresser som webbplatser utan bind-alternativ lyssnar på.",
     "ocsp_stapling_off": "Stäng av OCSP stapling",
     "admin_title": "Adminändpunkt",
+    "admin_connects": "Tillägget ansluter via {{address}} (den här webbläsaren)",
+    "admin_connects_change": "Ändra…",
     "admin_address": "Adminadress",
     "admin_address_help": "Var Caddys administrations-API lyssnar, som i Caddyfile, t.ex. localhost:2019 eller unix//run/caddy/admin.socket. Vid nästa omladdning väntar tillägget upp till 10 sekunder på att den nya adressen svarar och använder den sedan; utan svar återställs den tidigare Caddyfile.",
     "admin_origins": "Tillåtna origins",
@@ -937,7 +940,7 @@
     "cert_load_error": "Certifikatet kunde inte läsas"
   },
   "admin_address": {
-    "title": "Adress till Admin API",
+    "title": "Tilläggets anslutning",
     "storage_note": "De här inställningarna sparas i webbläsarens lokala lagring — de gäller bara den här webbläsaren och delas inte med andra användare eller webbläsare.",
     "tcp_label": "TCP-adress",
     "tcp_help": "Värd och port för Caddys Admin API (standard: http://127.0.0.1:2019)",

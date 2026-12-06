@@ -18,7 +18,6 @@ import {
   Tabs,
   TabTitleText,
   Title,
-  Tooltip,
 } from "@patternfly/react-core";
 import CogIcon from "@patternfly/react-icons/dist/esm/icons/cog-icon";
 import WrenchIcon from "@patternfly/react-icons/dist/esm/icons/wrench-icon";
@@ -121,9 +120,9 @@ function AppInner() {
                         <DropdownItem onClick={() => modals.open("acme")}>{t("acme.button")}</DropdownItem>
                       </DropdownList>
                     </Dropdown>
-                    <Tooltip content={t("admin_address.title")}>
-                      <Button variant="plain" size="sm" aria-label={t("admin_address.title")} icon={<CogIcon />} onClick={() => modals.open("adminAddress")} />
-                    </Tooltip>
+                    <Button variant="secondary" size="sm" icon={<CogIcon />} aria-label={t("admin_address.title")} onClick={() => modals.open("adminAddress")}>
+                      {narrow ? null : t("app.connection")}
+                    </Button>
                   </div>
                 }
               />
@@ -223,7 +222,7 @@ function AppInner() {
               </Tab>
               <Tab eventKey={3} title={<TabTitleText>{t("tabs.settings")}</TabTitleText>}>
                 <PageSection hasBodyWrapper={false}>
-                  <GlobalOptionsTab unmanaged={unmanaged} />
+                  <GlobalOptionsTab unmanaged={unmanaged} onChangeConnection={() => modals.open("adminAddress")} />
                   <SnippetsSection />
                 </PageSection>
               </Tab>

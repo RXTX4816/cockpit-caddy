@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Caddy에 연결하는 중…",
-    "tools": "도구"
+    "tools": "도구",
+    "connection": "연결"
   },
   "service": {
     "running": "실행 중",
@@ -586,7 +587,7 @@
     "proxy_list": "프록시 목록",
     "caddyfile": "Caddyfile",
     "logs": "로그",
-    "settings": "설정"
+    "settings": "전역 옵션"
   },
   "migration": {
     "banner_title": "Caddyfile을 conf.d로 마이그레이션",
@@ -843,6 +844,8 @@
     "default_bind_help": "bind 옵션이 없는 사이트가 수신하는 주소(공백으로 구분)입니다.",
     "ocsp_stapling_off": "OCSP stapling 끄기",
     "admin_title": "관리 엔드포인트",
+    "admin_connects": "플러그인은 {{address}}을(를) 통해 연결합니다(이 브라우저)",
+    "admin_connects_change": "변경…",
     "admin_address": "관리 주소",
     "admin_address_help": "Caddy 관리 API가 수신하는 곳으로, Caddyfile과 같이 씁니다(예: localhost:2019, unix//run/caddy/admin.socket). 다음 다시 불러오기 때 플러그인은 새 주소가 응답할 때까지 최대 10초 기다린 뒤 그 주소를 씁니다. 응답이 없으면 이전 Caddyfile을 되돌립니다.",
     "admin_origins": "허용된 오리진",
@@ -937,7 +940,7 @@
     "cert_load_error": "인증서를 읽을 수 없습니다"
   },
   "admin_address": {
-    "title": "Admin API 주소",
+    "title": "플러그인 연결",
     "storage_note": "이 설정은 브라우저의 로컬 저장소에 저장됩니다. 이 브라우저에만 적용되며 다른 사용자나 브라우저와 공유되지 않습니다.",
     "tcp_label": "TCP 주소",
     "tcp_help": "Caddy Admin API의 호스트와 포트(기본값: http://127.0.0.1:2019)",

@@ -10,7 +10,7 @@ const BODY = 'header {\n\tX-Snippet-Test e2e\n}';
 
 async function openSettings(page: Page): Promise<Locator> {
   await dismissAdminBanner(page);
-  await page.getByRole('tab', { name: /settings/i }).click();
+  await page.getByRole('tab', { name: /global options/i }).click();
   return page.getByRole('region', { name: 'Snippets' });
 }
 

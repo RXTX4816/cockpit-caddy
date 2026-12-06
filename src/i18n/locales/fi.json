@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Yhdistetään Caddyyn…",
-    "tools": "Työkalut"
+    "tools": "Työkalut",
+    "connection": "Yhteys"
   },
   "service": {
     "running": "Käynnissä",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxyluettelo",
     "caddyfile": "Caddyfile",
     "logs": "Lokit",
-    "settings": "Asetukset"
+    "settings": "Yleisasetukset"
   },
   "migration": {
     "banner_title": "Siirrä Caddyfile hakemistoon conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "Välilyönnein erotetut osoitteet, joissa ilman bind-asetusta olevat sivustot kuuntelevat.",
     "ocsp_stapling_off": "Poista OCSP stapling käytöstä",
     "admin_title": "Hallintapääte",
+    "admin_connects": "Lisäosa yhdistää osoitteen {{address}} kautta (tämä selain)",
+    "admin_connects_change": "Muuta…",
     "admin_address": "Hallintaosoite",
     "admin_address_help": "Missä Caddyn hallinta-API kuuntelee, kuten Caddyfilessa, esim. localhost:2019 tai unix//run/caddy/admin.socket. Seuraavassa uudelleenlatauksessa laajennus odottaa enintään 10 sekuntia, että uusi osoite vastaa, ja käyttää sitä sitten; ilman vastausta se palauttaa edellisen Caddyfilen.",
     "admin_origins": "Sallitut originit",
@@ -937,7 +940,7 @@
     "cert_load_error": "Varmennetta ei voitu lukea"
   },
   "admin_address": {
-    "title": "Admin API:n osoite",
+    "title": "Liitännäisen yhteys",
     "storage_note": "Nämä asetukset tallennetaan selaimen paikalliseen tallennustilaan — ne koskevat vain tätä selainta eikä niitä jaeta muille käyttäjille tai selaimille.",
     "tcp_label": "TCP-osoite",
     "tcp_help": "Caddyn Admin API:n isäntä ja portti (oletus: http://127.0.0.1:2019)",

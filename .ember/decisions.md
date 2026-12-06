@@ -1,0 +1,2 @@
+- 2026-12-06: #379 keep the gear (plugin connection, per browser) and the Settings tab (Caddy global options) separate; rename them "Connection" / "Plugin connection" and "Global options" — they hold different kinds of settings and the connection must stay reachable when Caddy is down
+- 2026-12-06: #379 the Admin endpoint section links to the connection dialog and shows the address the plugin uses — that is where the two meet

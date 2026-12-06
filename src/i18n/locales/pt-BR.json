@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Conectando ao Caddy…",
-    "tools": "Ferramentas"
+    "tools": "Ferramentas",
+    "connection": "Conexão"
   },
   "service": {
     "running": "Em execução",
@@ -586,7 +587,7 @@
     "proxy_list": "Lista de proxies",
     "caddyfile": "Caddyfile",
     "logs": "Logs",
-    "settings": "Configurações"
+    "settings": "Opções globais"
   },
   "migration": {
     "banner_title": "Migrar o Caddyfile para conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "Endereços separados por espaços nos quais os sites sem opção bind escutam.",
     "ocsp_stapling_off": "Desativar OCSP stapling",
     "admin_title": "Endpoint de administração",
+    "admin_connects": "O plugin se conecta por {{address}} (este navegador)",
+    "admin_connects_change": "Alterar…",
     "admin_address": "Endereço de administração",
     "admin_address_help": "Onde a API de administração do Caddy escuta, como no Caddyfile, p. ex. localhost:2019 ou unix//run/caddy/admin.socket. Na próxima recarga, o plugin espera até 10 segundos o novo endereço responder e passa a usá-lo; sem resposta, restaura o Caddyfile anterior.",
     "admin_origins": "Origens permitidas",
@@ -937,7 +940,7 @@
     "cert_load_error": "Não foi possível ler o certificado"
   },
   "admin_address": {
-    "title": "Endereço da API de administração",
+    "title": "Conexão do plugin",
     "storage_note": "Estas configurações ficam salvas no armazenamento local do navegador — valem apenas para este navegador e não são compartilhadas com outros usuários ou navegadores.",
     "tcp_label": "Endereço TCP",
     "tcp_help": "Host e porta da API de administração do Caddy (padrão: http://127.0.0.1:2019)",

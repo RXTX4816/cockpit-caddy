@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Pripája sa k Caddy…",
-    "tools": "Nástroje"
+    "tools": "Nástroje",
+    "connection": "Pripojenie"
   },
   "service": {
     "running": "Beží",
@@ -586,7 +587,7 @@
     "proxy_list": "Zoznam proxy",
     "caddyfile": "Caddyfile",
     "logs": "Logy",
-    "settings": "Nastavenia"
+    "settings": "Globálne voľby"
   },
   "migration": {
     "banner_title": "Presunúť Caddyfile do conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "Adresy oddelené medzerami, na ktorých počúvajú weby bez voľby bind.",
     "ocsp_stapling_off": "Vypnúť OCSP stapling",
     "admin_title": "Administračné rozhranie",
+    "admin_connects": "Plugin sa pripája cez {{address}} (tento prehliadač)",
+    "admin_connects_change": "Zmeniť…",
     "admin_address": "Adresa administrácie",
     "admin_address_help": "Kde počúva administračné API Caddy, zapísané ako v Caddyfile, napr. localhost:2019 alebo unix//run/caddy/admin.socket. Pri ďalšom načítaní plugin čaká až 10 sekúnd, kým nová adresa odpovie, a potom ju použije; bez odpovede obnoví predchádzajúci Caddyfile.",
     "admin_origins": "Povolené originy",
@@ -937,7 +940,7 @@
     "cert_load_error": "Certifikát sa nedá prečítať"
   },
   "admin_address": {
-    "title": "Adresa Admin API",
+    "title": "Pripojenie doplnku",
     "storage_note": "Tieto nastavenia sa ukladajú do lokálneho úložiska prehliadača — platia len pre tento prehliadač a nezdieľajú sa s inými používateľmi ani prehliadačmi.",
     "tcp_label": "Adresa TCP",
     "tcp_help": "Hostiteľ a port Admin API Caddy (predvolené: http://127.0.0.1:2019)",

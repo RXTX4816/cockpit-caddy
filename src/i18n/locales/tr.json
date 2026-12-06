@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Caddy'ye bağlanılıyor…",
-    "tools": "Araçlar"
+    "tools": "Araçlar",
+    "connection": "Bağlantı"
   },
   "service": {
     "running": "Çalışıyor",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxy listesi",
     "caddyfile": "Caddyfile",
     "logs": "Günlükler",
-    "settings": "Ayarlar"
+    "settings": "Genel seçenekler"
   },
   "migration": {
     "banner_title": "Caddyfile'ı conf.d'ye taşı",
@@ -843,6 +844,8 @@
     "default_bind_help": "bind seçeneği olmayan sitelerin dinlediği, boşlukla ayrılmış adresler.",
     "ocsp_stapling_off": "OCSP stapling'i kapat",
     "admin_title": "Yönetim uç noktası",
+    "admin_connects": "Eklenti {{address}} üzerinden bağlanır (bu tarayıcı)",
+    "admin_connects_change": "Değiştir…",
     "admin_address": "Yönetim adresi",
     "admin_address_help": "Caddy yönetim API'sinin dinlediği yer, Caddyfile'daki gibi, örn. localhost:2019 veya unix//run/caddy/admin.socket. Bir sonraki yeniden yüklemede eklenti yeni adresin yanıt vermesi için 10 saniyeye kadar bekler ve sonra onu kullanır; yanıt yoksa önceki Caddyfile'ı geri yükler.",
     "admin_origins": "İzin verilen originler",
@@ -937,7 +940,7 @@
     "cert_load_error": "Sertifika okunamadı"
   },
   "admin_address": {
-    "title": "Admin API adresi",
+    "title": "Eklenti bağlantısı",
     "storage_note": "Bu ayarlar tarayıcınızın yerel depolamasına kaydedilir — yalnızca bu tarayıcı için geçerlidir ve başka kullanıcılar ya da tarayıcılarla paylaşılmaz.",
     "tcp_label": "TCP adresi",
     "tcp_help": "Caddy Admin API'nin ana bilgisayarı ve bağlantı noktası (varsayılan: http://127.0.0.1:2019)",

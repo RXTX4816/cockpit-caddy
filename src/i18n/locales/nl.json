@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Verbinden met Caddy…",
-    "tools": "Hulpmiddelen"
+    "tools": "Hulpmiddelen",
+    "connection": "Verbinding"
   },
   "service": {
     "running": "Actief",
@@ -586,7 +587,7 @@
     "proxy_list": "Proxylijst",
     "caddyfile": "Caddyfile",
     "logs": "Logs",
-    "settings": "Instellingen"
+    "settings": "Algemene opties"
   },
   "migration": {
     "banner_title": "Caddyfile migreren naar conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "Adressen gescheiden door spaties waarop sites zonder bind-optie luisteren.",
     "ocsp_stapling_off": "OCSP-stapling uitschakelen",
     "admin_title": "Beheereindpunt",
+    "admin_connects": "De plug-in verbindt via {{address}} (deze browser)",
+    "admin_connects_change": "Wijzigen…",
     "admin_address": "Beheeradres",
     "admin_address_help": "Waar de beheer-API van Caddy luistert, zoals in de Caddyfile, bijv. localhost:2019 of unix//run/caddy/admin.socket. Bij de volgende herlaadbeurt wacht de plugin tot 10 seconden tot het nieuwe adres antwoordt en gebruikt het dan; zonder antwoord zet hij de vorige Caddyfile terug.",
     "admin_origins": "Toegestane origins",
@@ -937,7 +940,7 @@
     "cert_load_error": "Certificaat kon niet worden gelezen"
   },
   "admin_address": {
-    "title": "Adres van de Admin API",
+    "title": "Plug-inverbinding",
     "storage_note": "Deze instellingen worden opgeslagen in de lokale opslag van je browser — ze gelden alleen voor deze browser en worden niet gedeeld met andere gebruikers of browsers.",
     "tcp_label": "TCP-adres",
     "tcp_help": "Host en poort van de Caddy Admin API (standaard: http://127.0.0.1:2019)",

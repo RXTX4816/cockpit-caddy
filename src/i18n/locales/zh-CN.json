@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "正在连接 Caddy…",
-    "tools": "工具"
+    "tools": "工具",
+    "connection": "连接"
   },
   "service": {
     "running": "运行中",
@@ -586,7 +587,7 @@
     "proxy_list": "代理列表",
     "caddyfile": "Caddyfile",
     "logs": "日志",
-    "settings": "设置"
+    "settings": "全局选项"
   },
   "migration": {
     "banner_title": "将 Caddyfile 迁移到 conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "以空格分隔的地址,未设置 bind 选项的站点在这些地址上监听。",
     "ocsp_stapling_off": "关闭 OCSP stapling",
     "admin_title": "管理端点",
+    "admin_connects": "插件通过 {{address}} 连接(此浏览器)",
+    "admin_connects_change": "更改…",
     "admin_address": "管理地址",
     "admin_address_help": "Caddy 管理 API 的监听位置,写法同 Caddyfile,例如 localhost:2019 或 unix//run/caddy/admin.socket。下次重新加载时,插件最多等待 10 秒让新地址响应,然后改用它;若无响应,则恢复之前的 Caddyfile。",
     "admin_origins": "允许的来源",
@@ -937,7 +940,7 @@
     "cert_load_error": "无法读取证书"
   },
   "admin_address": {
-    "title": "Admin API 地址",
+    "title": "插件连接",
     "storage_note": "这些设置保存在浏览器的本地存储中——仅对此浏览器生效，不会与其他用户或浏览器共享。",
     "tcp_label": "TCP 地址",
     "tcp_help": "Caddy Admin API 的主机和端口（默认：http://127.0.0.1:2019）",

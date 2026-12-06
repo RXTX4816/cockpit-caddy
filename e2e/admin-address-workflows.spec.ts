@@ -1,5 +1,5 @@
 /**
- * Admin API Address dialog workflows.
+ * Plugin connection dialog workflows.
  *
  * Unlike every other Settings surface, this dialog persists to the browser's own
  * localStorage (per admin_address.storage_note), not to the Caddyfile — Save requires
@@ -14,7 +14,7 @@ async function waitForToolbar(page: import('@playwright/test').Page) {
 }
 
 async function openAdminAddressDialog(page: import('@playwright/test').Page) {
-  await page.getByRole('button', { name: 'Admin API Address' }).click();
+  await page.getByRole('button', { name: 'Plugin connection' }).click();
   return page.getByRole('dialog');
 }
 

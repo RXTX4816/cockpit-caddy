@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Caddy に接続しています…",
-    "tools": "ツール"
+    "tools": "ツール",
+    "connection": "接続"
   },
   "service": {
     "running": "実行中",
@@ -586,7 +587,7 @@
     "proxy_list": "プロキシ一覧",
     "caddyfile": "Caddyfile",
     "logs": "ログ",
-    "settings": "設定"
+    "settings": "グローバルオプション"
   },
   "migration": {
     "banner_title": "Caddyfile を conf.d に移行",
@@ -843,6 +844,8 @@
     "default_bind_help": "bind オプションのないサイトが待ち受けるアドレス(スペース区切り)。",
     "ocsp_stapling_off": "OCSP stapling をオフにする",
     "admin_title": "管理エンドポイント",
+    "admin_connects": "プラグインは {{address}} 経由で接続します(このブラウザ)",
+    "admin_connects_change": "変更…",
     "admin_address": "管理アドレス",
     "admin_address_help": "Caddy の管理 API が待ち受ける場所(Caddyfile と同じ書き方。例: localhost:2019、unix//run/caddy/admin.socket)。次の再読み込みで、プラグインは新しいアドレスが応答するまで最大 10 秒待ってから切り替えます。応答がなければ以前の Caddyfile に戻します。",
     "admin_origins": "許可するオリジン",
@@ -937,7 +940,7 @@
     "cert_load_error": "証明書を読み込めませんでした"
   },
   "admin_address": {
-    "title": "Admin API アドレス",
+    "title": "プラグインの接続",
     "storage_note": "これらの設定はブラウザーのローカルストレージに保存されます。このブラウザーでのみ有効で、ほかのユーザーやブラウザーとは共有されません。",
     "tcp_label": "TCP アドレス",
     "tcp_help": "Caddy Admin API のホストとポート（既定: http://127.0.0.1:2019）",

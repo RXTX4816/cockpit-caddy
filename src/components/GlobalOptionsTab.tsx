@@ -73,7 +73,7 @@ function metricsLinkUrl(listenAddress: string, path: string): string | null {
   return `http://${host}:${m[2]}${path.trim() || "/metrics"}`;
 }
 
-export function GlobalOptionsTab({ unmanaged = false }: { unmanaged?: boolean } = {}) {
+export function GlobalOptionsTab({ unmanaged = false, onChangeConnection }: { unmanaged?: boolean; onChangeConnection?: () => void } = {}) {
   const { t } = useTranslation();
   const toast = useToast();
   const confirm = useConfirmAction();
@@ -401,7 +401,7 @@ export function GlobalOptionsTab({ unmanaged = false }: { unmanaged?: boolean } 
         <Title headingLevel="h4" size="md" style={{ marginBottom: "var(--pf-v6-global--spacer--sm)" }}>
           {t("global_opts.admin_title")}
         </Title>
-        <GlobalAdminFields value={globalAdmin} onChange={setGlobalAdmin} isDisabled={isConfirming} isReadOnly={unmanaged} />
+        <GlobalAdminFields value={globalAdmin} onChange={setGlobalAdmin} isDisabled={isConfirming} isReadOnly={unmanaged} onChangeConnection={onChangeConnection} />
 
         <Divider style={{ margin: "var(--pf-v6-global--spacer--md) 0 var(--pf-v6-global--spacer--sm)" }} />
 

@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Підключення до Caddy…",
-    "tools": "Інструменти"
+    "tools": "Інструменти",
+    "connection": "З’єднання"
   },
   "service": {
     "running": "Працює",
@@ -586,7 +587,7 @@
     "proxy_list": "Список проксі",
     "caddyfile": "Caddyfile",
     "logs": "Журнали",
-    "settings": "Налаштування"
+    "settings": "Глобальні параметри"
   },
   "migration": {
     "banner_title": "Перенести Caddyfile до conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "Адреси через пробіл, на яких слухають сайти без параметра bind.",
     "ocsp_stapling_off": "Вимкнути OCSP stapling",
     "admin_title": "Адміністративна точка",
+    "admin_connects": "Плагін підключається через {{address}} (цей браузер)",
+    "admin_connects_change": "Змінити…",
     "admin_address": "Адміністративна адреса",
     "admin_address_help": "Де слухає API адміністрування Caddy, як у Caddyfile, наприклад localhost:2019 або unix//run/caddy/admin.socket. Під час наступного перезавантаження плагін до 10 секунд чекає відповіді нової адреси й тоді переходить на неї; без відповіді відновлює попередній Caddyfile.",
     "admin_origins": "Дозволені origin",
@@ -937,7 +940,7 @@
     "cert_load_error": "Не вдалося прочитати сертифікат"
   },
   "admin_address": {
-    "title": "Адреса Admin API",
+    "title": "З’єднання плагіна",
     "storage_note": "Ці налаштування зберігаються в локальному сховищі браузера — вони діють лише в цьому браузері й не передаються іншим користувачам чи браузерам.",
     "tcp_label": "TCP-адреса",
     "tcp_help": "Хост і порт Admin API Caddy (типово: http://127.0.0.1:2019)",

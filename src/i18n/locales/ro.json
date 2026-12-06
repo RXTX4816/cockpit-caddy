@@ -30,7 +30,8 @@
   "app": {
     "title": "Caddy",
     "loading": "Se conectează la Caddy…",
-    "tools": "Instrumente"
+    "tools": "Instrumente",
+    "connection": "Conexiune"
   },
   "service": {
     "running": "Rulează",
@@ -586,7 +587,7 @@
     "proxy_list": "Listă proxy",
     "caddyfile": "Caddyfile",
     "logs": "Jurnale",
-    "settings": "Setări"
+    "settings": "Opțiuni globale"
   },
   "migration": {
     "banner_title": "Migrează Caddyfile în conf.d",
@@ -843,6 +844,8 @@
     "default_bind_help": "Adrese separate prin spații pe care ascultă site-urile fără opțiunea bind.",
     "ocsp_stapling_off": "Dezactivează OCSP stapling",
     "admin_title": "Punct final de administrare",
+    "admin_connects": "Pluginul se conectează prin {{address}} (acest browser)",
+    "admin_connects_change": "Schimbă…",
     "admin_address": "Adresă de administrare",
     "admin_address_help": "Unde ascultă API-ul de administrare Caddy, ca în Caddyfile, de ex. localhost:2019 sau unix//run/caddy/admin.socket. La următoarea reîncărcare, pluginul așteaptă până la 10 secunde ca noua adresă să răspundă și apoi o folosește; fără răspuns, restaurează Caddyfile-ul anterior.",
     "admin_origins": "Origini permise",
@@ -937,7 +940,7 @@
     "cert_load_error": "Certificatul nu a putut fi citit"
   },
   "admin_address": {
-    "title": "Adresa Admin API",
+    "title": "Conexiunea pluginului",
     "storage_note": "Aceste setări sunt salvate în stocarea locală a browserului — se aplică doar acestui browser și nu sunt partajate cu alți utilizatori sau browsere.",
     "tcp_label": "Adresă TCP",
     "tcp_help": "Gazda și portul Admin API Caddy (implicit: http://127.0.0.1:2019)",
