@@ -80,6 +80,12 @@ export function isCaddyManaged(): boolean {
   return caddyManaged;
 }
 
+/**
+ * The host sent over the Unix socket. Not "localhost": Caddy 2.8 only allows an empty host and
+ * the loopback addresses there, and answers anything else with 403 "host not allowed".
+ */
+const UNIX_ORIGIN = "http://127.0.0.1";
+
 async function tcpGet(path: string): Promise<string> {
   return cockpit.spawn(
     ["curl", "-sf", "--connect-timeout", "2", `${tcpBase}${path}`],
@@ -89,7 +95,7 @@ async function tcpGet(path: string): Promise<string> {
 
 async function unixGet(path: string): Promise<string> {
   return cockpit.spawn(
-    ["curl", "-sf", "--unix-socket", unixSocket, `http://localhost${path}`],
+    ["curl", "-sf", "--unix-socket", unixSocket, `${UNIX_ORIGIN}${path}`],
     { superuser: "try" },
   );
 }
@@ -131,7 +137,7 @@ async function tcpPost(path: string, body: string, contentType?: string): Promis
 
 async function unixPost(path: string, body: string, contentType?: string): Promise<void> {
   await curlPost(
-    ["curl", "--unix-socket", unixSocket, `http://localhost${path}`],
+    ["curl", "--unix-socket", unixSocket, `${UNIX_ORIGIN}${path}`],
     body,
     { superuser: "try" },
     contentType,
@@ -162,7 +168,7 @@ export async function testTcpConnection(address: string): Promise<boolean> {
 export async function testUnixSocket(socketPath: string): Promise<boolean> {
   try {
     await cockpit.spawn(
-      ["curl", "-sf", "--unix-socket", socketPath, "http://localhost/config/"],
+      ["curl", "-sf", "--unix-socket", socketPath, `${UNIX_ORIGIN}/config/`],
       { superuser: "try" },
     );
     return true;
