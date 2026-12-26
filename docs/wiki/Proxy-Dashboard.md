@@ -108,6 +108,14 @@ See [Managing Entries](Managing-Proxies) for field details.
 
 **Check Config** looks for known-stale configuration in the Caddyfile and conf.d (each finding traced to a reason Caddy would refuse or misread it), explains each, and shows the change it would make; tick the fixes to apply. **Backup** writes the Caddy config as a dated `caddy-config-<date>.tar.gz` into a destination folder (default `/etc/caddy`); **Restore** scans a folder for these archives, lists them (each can be deleted with ×) and puts the selected one back.
 
+> **Backups contain secrets.** An archive holds everything in `/etc/caddy`, including `dns.env` with your DNS provider credentials. New archives can only be read by root. Versions up to and including 1.1.0 left them readable by every user on the machine: update, then restrict or delete the old ones (adjust the folder if you chose another), and remember any copies you made elsewhere:
+>
+> ```bash
+> sudo find /etc/caddy -maxdepth 2 -name 'caddy-config-*.tar.gz' -exec chmod 600 {} +
+> ```
+>
+> If other people have accounts on that machine, consider replacing the DNS credentials. **Migrate** in those versions also wrote `/etc/caddy/Caddyfile.bak` readable by everyone; if your Caddyfile is private, run `sudo chmod 600 /etc/caddy/Caddyfile.bak` too.
+
 ![Check Config](https://raw.githubusercontent.com/RXTX4816/cockpit-caddy/main/docs/assets/screenshots/tool-check-config.png)
 ![Backup](https://raw.githubusercontent.com/RXTX4816/cockpit-caddy/main/docs/assets/screenshots/tool-backup.png)
 ![Restore](https://raw.githubusercontent.com/RXTX4816/cockpit-caddy/main/docs/assets/screenshots/tool-restore.png)

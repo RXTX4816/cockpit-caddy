@@ -11,7 +11,7 @@ import {
 } from "@patternfly/react-core";
 import { useTranslation } from "react-i18next";
 import { formatArchiveTimestamp } from "@rxtx4816/cockpit-plugin-base-react/lib/timestamp";
-import { createTarArchive } from "@rxtx4816/cockpit-plugin-base-react/lib/tar";
+import { createConfigBackup } from "../api/backup";
 import { Notice } from "./Notice";
 
 interface Props {
@@ -27,18 +27,15 @@ export function BackupDialog({ onClose }: Props) {
   const [savedPath, setSavedPath] = useState<string | null>(null);
 
   const filename = `caddy-config-${formatArchiveTimestamp(new Date())}.tar.gz`;
-  const destPath = `${destDir.replace(/\/$/, "")}/${filename}`;
+  const dir = destDir.replace(/\/$/, "");
+  const destPath = `${dir}/${filename}`;
 
   async function handleCreate() {
     setRunning(true);
     setError(null);
     setWarning(null);
     try {
-      await cockpit.spawn(["mkdir", "-p", "--", destDir.replace(/\/$/, "")], { superuser: "require", err: "message" });
-      const { warning: warn } = await createTarArchive(destPath, "/etc", "caddy", {
-        exclude: ["*.tar.gz"],
-        superuser: "require",
-      });
+      const { warning: warn } = await createConfigBackup(dir || "/", filename);
       setSavedPath(destPath);
       if (warn) setWarning(warn);
     } catch (e) {

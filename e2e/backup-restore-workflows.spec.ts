@@ -38,6 +38,43 @@ test('backup produces a tar archive containing the /etc/caddy config', async ({ 
   expect(listing).toContain('caddy/conf.d/cockpit-caddy.conf');
 });
 
+test('a backup is only readable by root and leaves nothing else behind', async ({ pluginPage: page }) => {
+  await waitForToolbar(page);
+  // The default destination is inside the archived folder.
+  const secret = '/etc/caddy/e2e-secret.env';
+  await spawnCmd(page, ['install', '-m', '600', '/dev/null', secret]);
+  await openTool(page, /^backup/i);
+  const modal = page.getByRole('dialog');
+  const archivePath = await modal.locator('#bd-preview').inputValue();
+  expect(archivePath).toMatch(/^\/etc\/caddy\/caddy-config-/);
+  try {
+    await modal.getByRole('button', { name: /create backup/i }).click();
+    await expect(modal.getByText(/backup created/i)).toBeVisible({ timeout: 10000 });
+
+    expect((await spawnCmd(page, ['stat', '-c', '%a %U', archivePath])).trim()).toBe('600 root');
+    const listing = await spawnCmd(page, ['tar', '-tzf', archivePath]);
+    expect(listing).toContain('caddy/e2e-secret.env');
+    expect(listing).not.toContain('.cockpit-caddy-backup.');
+    expect((await spawnCmd(page, ['find', '/etc/caddy', '-name', '.cockpit-caddy-backup.*'])).trim()).toBe('');
+  } finally {
+    await spawnCmd(page, ['rm', '-f', secret, archivePath]);
+  }
+});
+
+test('restore still lists backups next to a root-only folder', async ({ pluginPage: page }) => {
+  await waitForToolbar(page);
+  const locked = '/etc/caddy/.cockpit-caddy-backup.leftover';
+  const archive = '/etc/caddy/caddy-config-e2e-listed.tar.gz';
+  await spawnCmd(page, ['install', '-d', '-m', '700', locked]);
+  await spawnCmd(page, ['install', '-m', '600', '/dev/null', archive]);
+  try {
+    await openTool(page, /^restore/i);
+    await expect(page.getByRole('dialog').locator(`input[id="rd-${archive}"]`)).toBeVisible({ timeout: 10000 });
+  } finally {
+    await spawnCmd(page, ['rm', '-rf', locked, archive]);
+  }
+});
+
 test('restore from a backup tar replaces current config exactly', async ({ pluginPage: page }) => {
   await waitForToolbar(page);
   await addProxy(page, { port: 19541, target: 'localhost:3000' });

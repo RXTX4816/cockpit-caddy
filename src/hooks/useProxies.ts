@@ -3,7 +3,7 @@ import { useAutoRefresh } from "@rxtx4816/cockpit-plugin-base-react";
 import {
   readCaddyfile, writeCaddyfile, readProxyConf,
   parseLabelsFromCaddyfile, parseConfTlsMap, parseConfExternalAddresses, parseConfAccessLogMap, parseConfForwardAuthMap, parseConfCustomTlsCaMap, parseConfTlsIssuerMap, parseConfTlsOnDemandMap, parseConfTlsDnsMap, migrateCaddyfile, isStockCaddyfile, mergeMigratedConfContent, writeRawProxyConf, writeRawProxyConfValidated,
-  writeFile, reloadCaddy, ensureConfDDir,
+  backupCaddyfile, reloadCaddy, ensureConfDDir,
   removeLegacyServerDefsFile, parseServerDefsFromConf,
   surgicallyWriteServerBlock, surgicallyRemoveServerBlock,
   mergeNamedServer, removeNamedServer,
@@ -22,8 +22,6 @@ import {
 } from "../api/siteEditing";
 import { useCaddyConfig } from "./useCaddyConfig";
 import { confSites } from "../api/confSites";
-
-const CADDYFILE_BAK = "/etc/caddy/Caddyfile.bak";
 
 function delay(ms: number): Promise<void> {
   return new Promise(r => setTimeout(r, ms));
@@ -304,7 +302,7 @@ export function useProxies() {
     const existingConfD = await readProxyConf();
     const content = mergeMigratedConfContent(existingConfD, newBlocks);
 
-    await writeFile(CADDYFILE_BAK, caddyfileContent);
+    await backupCaddyfile();
     await ensureConfDDir();
     await writeRawProxyConf(content);
     await writeCaddyfile(newCaddyfile);

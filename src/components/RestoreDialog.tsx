@@ -45,7 +45,7 @@ export function RestoreDialog({ onClose }: Props) {
     setScanError(null);
     setArchives([]);
     setSelected(null);
-    const found = await listTarArchives(dir, "caddy-config-*.tar.gz", { maxDepth: 2 });
+    const found = await listTarArchives(dir, "caddy-config-*.tar.gz", { maxDepth: 2, superuser: "try" });
     if (found.length === 0 && dir) {
       setScanError(null);
     }
