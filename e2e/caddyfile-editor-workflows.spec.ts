@@ -5,7 +5,7 @@
  * select-all + type is used to replace its content rather than .fill().
  */
 import { test, expect, dismissAdminBanner } from './fixtures';
-import { readFile, addProxy, CADDYFILE_PATH } from './helpers';
+import { readFile, addProxy, spawnCmd, CADDYFILE_PATH, PROXY_CONF_PATH } from './helpers';
 
 async function waitForToolbar(page: import('@playwright/test').Page) {
   await dismissAdminBanner(page);
@@ -90,4 +90,42 @@ test('saving unrelated changes does not drop an existing proxy route', async ({ 
 
   await page.getByRole('tab', { name: /proxy list/i }).click();
   await expect(page.getByRole('link', { name: ':19430' })).toBeVisible({ timeout: 10000 });
+});
+
+test('saving keeps the owner and permissions of the config files', async ({ pluginPage: page }) => {
+  await waitForToolbar(page);
+  const files = [CADDYFILE_PATH, PROXY_CONF_PATH];
+  const modes = async () => (await spawnCmd(page, ['stat', '-c', '%a %U:%G', ...files])).trim().split('\n');
+
+  try {
+    await spawnCmd(page, ['chown', 'root:caddy', ...files]);
+    await spawnCmd(page, ['chmod', '640', ...files]);
+
+    // Through the dialog, not the addProxy helper: that one writes the file without the plugin.
+    await page.getByRole('button', { name: /add proxy/i }).first().click();
+    const modal = page.getByRole('dialog');
+    await modal.getByLabel('External port').fill('19432');
+    await modal.getByLabel(/target host/i).fill('localhost');
+    await modal.locator('#target-port').fill('3000');
+    await modal.getByRole('button', { name: /add proxy/i }).click();
+    await modal.getByRole('button', { name: /^confirm$/i }).click();
+    await expect(modal).not.toBeVisible({ timeout: 15000 });
+    expect(await readFile(page, PROXY_CONF_PATH)).toContain('19432');
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await waitForToolbar(page);
+    await openCaddyfileTab(page);
+    await page.getByRole('button', { name: /^edit$/i }).click();
+    const marker = `# e2e-marker-${Date.now()}`;
+    const original = await readFile(page, CADDYFILE_PATH);
+    await replaceEditorContent(page, `${original.trimEnd()}\n${marker}\n`);
+    await page.getByRole('button', { name: /^save$/i }).click();
+    await expect(page.getByText(/reload caddy to apply changes/i)).toBeVisible({ timeout: 10000 });
+    expect(await readFile(page, CADDYFILE_PATH)).toContain(marker);
+
+    expect(await modes()).toEqual(['640 root:caddy', '640 root:caddy']);
+  } finally {
+    await spawnCmd(page, ['chown', 'root:root', ...files]);
+    await spawnCmd(page, ['chmod', '644', ...files]);
+  }
 });
