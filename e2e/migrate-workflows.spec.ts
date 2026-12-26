@@ -37,6 +37,8 @@ test('migrating a bare-hostname site block preserves its content and shows it in
     '{\n\tadmin "unix//run/caddy/admin.socket"\n}\n\ngit.example.com {\n\treverse_proxy localhost:4732\n}\n',
   );
   await reloadCaddy(page);
+  // Readable by the caddy group: the service reads the file itself when it reloads.
+  await spawnCmd(page, ['chown', 'root:caddy', CADDYFILE_PATH]);
   await spawnCmd(page, ['chmod', '640', CADDYFILE_PATH]);
   await page.reload({ waitUntil: 'networkidle' });
   await dismissAdminBanner(page);
@@ -49,7 +51,7 @@ test('migrating a bare-hostname site block preserves its content and shows it in
 
   // The copy of the original must not be easier to read than the original was.
   const bak = `${CADDYFILE_PATH}.bak`;
-  expect((await spawnCmd(page, ['stat', '-c', '%a', bak])).trim()).toBe('640');
+  expect((await spawnCmd(page, ['stat', '-c', '%a %U:%G', bak])).trim()).toBe('640 root:caddy');
   expect(await spawnCmd(page, ['cat', bak])).toContain('git.example.com {');
 
   // The generated conf.d file must not be empty — it must contain the original block.
