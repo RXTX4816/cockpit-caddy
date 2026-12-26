@@ -34,7 +34,8 @@ const ESCALATE = { superuser: "try" } as const;
  * Changes several files as one: all of them take their new content, the config is validated
  * once, and if anything fails every file goes back to exactly what it held (a file that did not
  * exist is removed again). Files whose content is already as asked are left alone; when nothing
- * changes, nothing is validated.
+ * changes, nothing is validated. A file that exists but cannot be read stops the change before
+ * anything is written: it could not be put back.
  *
  * Callers say what the files should contain and never write, validate or roll back themselves.
  */
@@ -45,7 +46,7 @@ export async function applyConfigChange(
 ): Promise<void> {
   const originals = new Map<string, string | null>();
   for (const { path } of changes) {
-    if (!originals.has(path)) originals.set(path, await host.readFile(path, ESCALATE).catch(() => null));
+    if (!originals.has(path)) originals.set(path, await host.readFile(path, ESCALATE));
   }
   const changed = changes.filter(c => (originals.get(c.path) ?? null) !== c.content);
   if (changed.length === 0) return;

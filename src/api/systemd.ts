@@ -23,21 +23,30 @@ export async function writeCaddyfile(content: string): Promise<void> {
   await getHost().writeFile(CADDYFILE_PATH, content, { superuser: "try" });
 }
 
+/** Copies the Caddyfile to `Caddyfile.bak`, which gets the same owner and permissions. */
+export async function backupCaddyfile(): Promise<void> {
+  await getHost().run(["cp", "-p", "--", CADDYFILE_PATH, `${CADDYFILE_PATH}.bak`], { superuser: "try" });
+}
+
 export async function validateCaddyfile(content: string): Promise<void> {
-  const tmp = "/tmp/.cockpit-caddy-validate.conf";
-  await getHost().writeFile(tmp, content, { superuser: "try" });
+  // A private folder: the Caddyfile can hold secrets, and a new file is world-readable.
+  const dir = (await getHost().run(["mktemp", "-d", "/tmp/.cockpit-caddy-validate.XXXXXXXXXX"], { superuser: "try" })).trim();
+  const tmp = `${dir}/Caddyfile`;
   let output = "";
   try {
-    const proc = cockpit.spawn(
-      ["caddy", "validate", "--config", tmp, "--adapter", "caddyfile"],
-      { superuser: "try", err: "out" },
-    );
-    proc.stream(chunk => { output += chunk; });
-    await proc;
-  } catch {
-    throw new Error(output.trim() || i18n.t("errors.invalid_caddyfile"));
+    await getHost().writeFile(tmp, content, { superuser: "try" });
+    try {
+      const proc = cockpit.spawn(
+        ["caddy", "validate", "--config", tmp, "--adapter", "caddyfile"],
+        { superuser: "try", err: "out" },
+      );
+      proc.stream(chunk => { output += chunk; });
+      await proc;
+    } catch {
+      throw new Error(output.trim() || i18n.t("errors.invalid_caddyfile"));
+    }
   } finally {
-    await cockpit.spawn(["rm", "-f", tmp], { superuser: "try" }).catch(() => { /* ignore */ });
+    await cockpit.spawn(["rm", "-rf", "--", dir], { superuser: "try" }).catch(() => { /* ignore */ });
   }
 }
 

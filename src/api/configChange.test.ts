@@ -40,6 +40,20 @@ describe("applyConfigChange", () => {
     expect(host.files.get(MAIN)).toBe("old main");
   });
 
+  it("refuses the change and deletes nothing when an existing file cannot be read", async () => {
+    const host = installFakeHost({ [MAIN]: "old main", [CONF]: "old conf" });
+    const realRead = host.readFile.bind(host);
+    host.readFile = async (path, options) => {
+      if (path === CONF) throw new Error("not readable");
+      return realRead(path, options);
+    };
+    await expect(
+      applyConfigChange([{ path: MAIN, content: "m" }, { path: CONF, content: "c" }], rejects("nope")),
+    ).rejects.toThrow("not readable");
+    expect(host.files.get(MAIN)).toBe("old main");
+    expect(host.files.get(CONF)).toBe("old conf");
+  });
+
   it("restores a file whose write itself failed part-way, and the ones before it", async () => {
     const host = installFakeHost({ [MAIN]: "old main", [CONF]: "old conf" });
     const realWrite = host.writeFile.bind(host);
