@@ -5,12 +5,14 @@
 // coverage in the README and never fails the build, so none of this was caught before.
 import ts from "typescript";
 import { describe, it, expect } from "vitest";
+import { withBaseTranslations } from "@rxtx4816/cockpit-plugin-base-react/i18n";
+import { checkLocales } from "@rxtx4816/cockpit-plugin-base-react/testing/i18n";
 
-type Tree = { [k: string]: string | Tree };
+type Tree = Record<string, unknown>;
 
-const localeModules = import.meta.glob<Tree>("./locales/*.json", { eager: true, import: "default" });
-const locales: Record<string, Tree> = Object.fromEntries(
-  Object.entries(localeModules).map(([path, data]) => [path.replace(/^.*\/(.+)\.json$/, "$1"), data]),
+const files = import.meta.glob<Tree>("./locales/*.json", { eager: true, import: "default" });
+const own = Object.fromEntries(
+  Object.entries(files).map(([path, tree]) => [path.replace(/^.*\/(.+)\.json$/, "$1"), tree]),
 );
 
 const sources = import.meta.glob<string>(["../**/*.{ts,tsx}", "!../**/*.test.{ts,tsx}", "!../test/**"], {
@@ -19,67 +21,15 @@ const sources = import.meta.glob<string>(["../**/*.{ts,tsx}", "!../**/*.test.{ts
   import: "default",
 });
 
-function leaves(tree: Tree, prefix = ""): Map<string, string> {
-  const out = new Map<string, string>();
-  for (const [k, v] of Object.entries(tree)) {
-    if (typeof v === "string") out.set(prefix + k, v);
-    else for (const [kk, vv] of leaves(v, `${prefix}${k}.`)) out.set(kk, vv);
-  }
-  return out;
-}
-
-const en = leaves(locales.en);
-const otherLocales = Object.keys(locales).filter(c => c !== "en").sort();
-
-const placeholders = (s: string) => [...s.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map(m => m[1]).sort();
-
-/** A value identical to English is fine for short technical labels and names (TLS, Proxy,
- *  "ACME / Let's Encrypt", "/var/www/html", "308 Permanent Redirect"); a phrase of three or
- *  more plain words, at least two of them lowercase, left in English is an untranslated string. */
-function isProse(s: string): boolean {
-  const words = s.split(/\s+/)
-    .map(w => w.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ""))
-    .filter(w => /^[A-Za-z][A-Za-z']+$/.test(w));
-  return words.length >= 3 && words.filter(w => /^[a-z]/.test(w)).length >= 2;
-}
-
-/** Keys whose English prose stays the same in every locale. Empty so far; add a key here only
- *  when the text is genuinely language-neutral, never to silence a missing translation. */
-const SAME_IN_EVERY_LOCALE = new Set<string>([]);
-
-describe("locales", () => {
-  it("ships at least one non-English locale", () => {
-    expect(otherLocales.length).toBeGreaterThan(0);
+describe("translations", () => {
+  it("finds the locales and the source files", () => {
+    expect(Object.keys(own).length).toBeGreaterThan(1);
+    expect(Object.keys(sources).length).toBeGreaterThan(0);
   });
 
-  it.each(otherLocales)("%s has exactly the keys of en.json", code => {
-    const keys = leaves(locales[code]);
-    expect([...en.keys()].filter(k => !keys.has(k)), "missing").toEqual([]);
-    expect([...keys.keys()].filter(k => !en.has(k)), "not in en.json").toEqual([]);
-  });
-
-  it.each(otherLocales)("%s keeps every {{placeholder}} of en.json", code => {
-    const keys = leaves(locales[code]);
-    const broken = [...en].filter(([k, v]) => keys.has(k) && placeholders(keys.get(k)!).join() !== placeholders(v).join());
-    expect(broken.map(([k]) => k)).toEqual([]);
-  });
-
-  it.each(otherLocales)("%s has no English sentences left untranslated", code => {
-    const keys = leaves(locales[code]);
-    const untranslated = [...en].filter(([k, v]) => keys.get(k) === v && isProse(v) && !SAME_IN_EVERY_LOCALE.has(k));
-    expect(untranslated.map(([k]) => k)).toEqual([]);
-  });
-});
-
-describe("t() usage", () => {
-  it("every literal t(\"key\") in src/ exists in en.json", () => {
-    const missing: string[] = [];
-    for (const [file, src] of Object.entries(sources)) {
-      for (const m of src.matchAll(/\bt\(\s*["']([^"']+)["']/g)) {
-        if (!en.has(m[1])) missing.push(`${file}: ${m[1]}`);
-      }
-    }
-    expect(missing).toEqual([]);
+  // Every locale is complete, so a missing key or a sentence left in English fails too.
+  it("are complete and match en.json", () => {
+    expect(checkLocales({ locales: withBaseTranslations(own), sources })).toEqual({ errors: [], warnings: [] });
   });
 });
 
