@@ -16,7 +16,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { colorizeJson } from "@rxtx4816/cockpit-plugin-base-react/lib/logParser";
 import "@rxtx4816/cockpit-plugin-base-react/log-tokens.css";
-import { matchesSearch, type ParsedLogLine } from "./caddyLog";
+import { matchesSearch, type ParsedLogLine } from "../api/caddyLog";
 import { Notice } from "./Notice";
 
 interface Props {

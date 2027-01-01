@@ -23,4 +23,17 @@ describe("validateCaddyfile", () => {
     await expect(validateCaddyfile("x")).rejects.toThrow("disk full");
     expect(mockSpawn.mock.lastCall?.[0]).toEqual(["rm", "-rf", "--", DIR]);
   });
+
+  // #394: Caddy prints its log as JSON lines, and the reason is only the last one's message.
+  it("reports only Caddy's message when it refuses the draft", async () => {
+    installFakeHost().onRun(["mktemp", "-d"], DIR);
+    const output = [
+      '{"level":"info","ts":1798839010.7,"msg":"using config from file","file":"/tmp/x/Caddyfile"}',
+      '{"level":"error","ts":1798839010.8,"msg":"adapting config using caddyfile: unrecognized directive: foo"}',
+    ].join("\n");
+    mockSpawn.mockImplementationOnce(() => Object.assign(Promise.reject(new Error("exit 1")), {
+      stream: (cb: (chunk: string) => void) => cb(output),
+    }));
+    await expect(validateCaddyfile("foo")).rejects.toThrow(/^adapting config using caddyfile: unrecognized directive: foo$/);
+  });
 });

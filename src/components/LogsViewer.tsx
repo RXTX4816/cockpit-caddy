@@ -10,7 +10,7 @@ import {
 } from "@patternfly/react-core";
 import { LogViewer } from "@rxtx4816/cockpit-plugin-base-react/components";
 import { useLocalStorage } from "@rxtx4816/cockpit-plugin-base-react";
-import { ACCESS_LOG_PREFIX, isAdminApiRequest, matchesLevel, matchesLogger, parseCaddyLogLine, type LevelFilter, type ParsedLogLine } from "./caddyLog";
+import { ACCESS_LOG_PREFIX, isAdminApiRequest, matchesLevel, matchesLogger, parseCaddyLogLine, type LevelFilter, type ParsedLogLine } from "../api/caddyLog";
 import { LogTable } from "./LogTable";
 import { useTranslation } from "react-i18next";
 import { useLogs, CONTAINER_NOT_CONFIGURED } from "../hooks/useLogs";
