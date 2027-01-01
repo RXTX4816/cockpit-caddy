@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "포트 {{port}}은(는) 이미 서버 \"{{server}}\"이(가) 사용 중입니다. 대신 그 서버 탭에서 라우트를 추가하세요.",
     "log_file_not_writable": "Caddy가 로그 파일 \"{{path}}\"에 쓸 수 없습니다: {{error}}",
     "path_outside_sandbox": "caddy 서비스는 샌드박스(systemd ReadWritePaths=)로 다음 경로에만 쓸 수 있습니다: {{allowed}}. \"{{path}}\"은(는) 이 모두의 바깥에 있으므로 파일 권한과 상관없이 Caddy가 그곳에 쓸 수 없습니다. 허용된 디렉터리 아래의 경로를 고르거나, \"systemctl edit caddy\"로 이 경로를 유닛의 ReadWritePaths=에 추가하세요.",
-    "invalid_caddyfile": "잘못된 Caddyfile"
+    "invalid_caddyfile": "잘못된 Caddyfile",
+    "hostless_tls_conflict": "호스트 이름이 없는 사이트는 모두 같은 HTTPS 설정을 사용해야 합니다. 이 사이트를 \"{{off}}\"(으)로 설정하거나 다른 사이트에 \"tls internal\"을 추가하세요."
   },
   "tls_mode": {
     "label": "HTTPS 인증서",

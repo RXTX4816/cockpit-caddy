@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Port {{port}} už používá server „{{server}}“. Přidejte místo toho trasy na kartě tohoto serveru.",
     "log_file_not_writable": "Caddy nemůže zapisovat do souboru logu „{{path}}“: {{error}}",
     "path_outside_sandbox": "Služba caddy je v sandboxu (systemd ReadWritePaths=) omezena jen na: {{allowed}}. „{{path}}“ leží mimo všechny, takže Caddy by tam nikdy nemohl zapisovat bez ohledu na oprávnění souborů — zvolte cestu v některém z povolených adresářů, nebo tuto cestu přidejte do ReadWritePaths= jednotky pomocí „systemctl edit caddy“.",
-    "invalid_caddyfile": "Neplatný Caddyfile"
+    "invalid_caddyfile": "Neplatný Caddyfile",
+    "hostless_tls_conflict": "Weby bez názvu hostitele musí mít stejné nastavení HTTPS. Nastavte tento web na \"{{off}}\", nebo přidejte \"tls internal\" k tomu druhému."
   },
   "tls_mode": {
     "label": "Certifikát HTTPS",

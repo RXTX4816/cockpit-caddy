@@ -7,6 +7,7 @@ import { applyConfigChange, type FileChange } from "./configChange";
 import { listConfDFiles, readCaddyfile, writeCaddyfile } from "./systemd";
 import { externalHostList } from "./externalHosts";
 import { AdminRejectedError, adminTarget, switchAdminEndpoint, type AdminTarget } from "./adminSwitch";
+import { caddyErrorMessage, explainCaddyError } from "./caddyError";
 import { confSites, confSiteMaps } from "./confSites";
 import { mergeSnippetLists, parseSnippets } from "./snippets";
 import { withConfDImport, type RawBlock, extractRawBlocksFromCaddyfile, migrateCaddyfile, extractLogFilePaths, parseConfExternalAddresses, CONF_HEADER, findGlobalBlock } from "./caddyfileDocument";
@@ -236,7 +237,7 @@ export async function applyCaddyfileViaApi(content: string): Promise<void> {
       ? unixPost("/load", content, "text/caddyfile")
       : tcpPost("/load", content, "text/caddyfile"));
   } catch (e) {
-    throw new CaddyfileError(e instanceof Error ? e.message : String(e));
+    throw new CaddyfileError(explainCaddyError(e instanceof Error ? e.message : String(e)));
   }
   await notifyConfigChanged();
 }
@@ -876,10 +877,7 @@ async function runCaddyValidate(): Promise<void> {
       { superuser: "try", stderr: "out", environ: environ.length ? environ : undefined },
     );
   } catch (e) {
-    // Extract the first "Error: ..." line from the combined output, or fall back to the full output.
-    const output = (e instanceof HostError ? e.output || e.message : String(e)).trim();
-    const errorLine = output.split("\n").find(l => /^Error:/i.test(l.trim())) ?? output;
-    throw new CaddyfileError(errorLine.replace(/^Error:\s*/i, "").trim());
+    throw new CaddyfileError(caddyErrorMessage(e instanceof HostError ? e.output || e.message : String(e)));
   }
 }
 

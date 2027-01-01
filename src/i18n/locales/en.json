@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Port {{port}} is already used by server \"{{server}}\". Add routes to that server tab instead.",
     "log_file_not_writable": "Log file \"{{path}}\" isn't writable by Caddy: {{error}}",
     "path_outside_sandbox": "The caddy service is sandboxed (systemd ReadWritePaths=) to only: {{allowed}}. \"{{path}}\" falls outside all of them, so Caddy would never be able to write there regardless of file permissions — choose a path under one of the allowed directories, or add this path to the unit's ReadWritePaths= via \"systemctl edit caddy\".",
-    "invalid_caddyfile": "Invalid Caddyfile"
+    "invalid_caddyfile": "Invalid Caddyfile",
+    "hostless_tls_conflict": "Sites without a hostname must share one HTTPS setting. Set this site to \"{{off}}\", or add \"tls internal\" to the other one."
   },
   "tls_mode": {
     "label": "HTTPS certificate",

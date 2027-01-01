@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Порт {{port}} уже занят сервером «{{server}}». Добавляйте маршруты на вкладке этого сервера.",
     "log_file_not_writable": "Caddy не может писать в файл журнала «{{path}}»: {{error}}",
     "path_outside_sandbox": "Служба caddy ограничена песочницей (systemd ReadWritePaths=) только путями: {{allowed}}. «{{path}}» находится за пределами всех них, поэтому Caddy никогда не сможет туда писать, независимо от прав на файлы — выберите путь внутри одного из разрешённых каталогов или добавьте этот путь в ReadWritePaths= юнита через «systemctl edit caddy».",
-    "invalid_caddyfile": "Некорректный Caddyfile"
+    "invalid_caddyfile": "Некорректный Caddyfile",
+    "hostless_tls_conflict": "У сайтов без имени хоста должна быть одинаковая настройка HTTPS. Выберите для этого сайта \"{{off}}\" или добавьте \"tls internal\" к другому."
   },
   "tls_mode": {
     "label": "HTTPS-сертификат",

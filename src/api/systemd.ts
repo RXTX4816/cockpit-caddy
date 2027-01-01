@@ -11,6 +11,7 @@ export {
 import { fetchServiceLogs as baseFetchServiceLogs } from "@rxtx4816/cockpit-plugin-base-react/systemd";
 import { getHost } from "@rxtx4816/cockpit-plugin-base-react/host";
 import { i18n } from "@rxtx4816/cockpit-plugin-base-react/i18n";
+import { caddyErrorMessage } from "./caddyError";
 
 const SERVICE = "caddy";
 const CADDYFILE_PATH = "/etc/caddy/Caddyfile";
@@ -43,7 +44,7 @@ export async function validateCaddyfile(content: string): Promise<void> {
       proc.stream(chunk => { output += chunk; });
       await proc;
     } catch {
-      throw new Error(output.trim() || i18n.t("errors.invalid_caddyfile"));
+      throw new Error(caddyErrorMessage(output) || i18n.t("errors.invalid_caddyfile"));
     }
   } finally {
     await cockpit.spawn(["rm", "-rf", "--", dir], { superuser: "try" }).catch(() => { /* ignore */ });

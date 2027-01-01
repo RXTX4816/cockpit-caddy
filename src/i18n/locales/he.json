@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "פורט {{port}} כבר בשימוש של השרת \"{{server}}\". במקום זאת יש להוסיף נתיבים בלשונית של אותו שרת.",
     "log_file_not_writable": "ל-Caddy אין הרשאת כתיבה לקובץ היומן \"{{path}}\": {{error}}",
     "path_outside_sandbox": "השירות caddy נמצא בארגז חול (systemd ReadWritePaths=) ומוגבל רק ל: {{allowed}}. ‏\"{{path}}\" נמצא מחוץ לכולם, ולכן Caddy לעולם לא יוכל לכתוב שם, ללא קשר להרשאות הקבצים — יש לבחור נתיב תחת אחת התיקיות המותרות, או להוסיף את הנתיב הזה ל-ReadWritePaths= של היחידה בעזרת \"systemctl edit caddy\".",
-    "invalid_caddyfile": "Caddyfile לא תקין"
+    "invalid_caddyfile": "Caddyfile לא תקין",
+    "hostless_tls_conflict": "אתרים ללא שם מארח חייבים לחלוק הגדרת HTTPS אחת. הגדירו את האתר הזה ל-\"{{off}}\", או הוסיפו \"tls internal\" לאתר השני."
   },
   "tls_mode": {
     "label": "תעודת HTTPS",
