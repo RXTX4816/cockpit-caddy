@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "ポート {{port}} はサーバー「{{server}}」ですでに使用されています。代わりにそのサーバーのタブでルートを追加してください。",
     "log_file_not_writable": "ログファイル「{{path}}」に Caddy が書き込めません: {{error}}",
     "path_outside_sandbox": "caddy サービスはサンドボックス化（systemd ReadWritePaths=）されており、書き込めるのは次の場所だけです: {{allowed}}。「{{path}}」はそのいずれの外側にもあるため、ファイルの権限に関係なく Caddy は書き込めません。許可されたディレクトリ配下のパスを選ぶか、「systemctl edit caddy」でこのパスをユニットの ReadWritePaths= に追加してください。",
-    "invalid_caddyfile": "無効な Caddyfile"
+    "invalid_caddyfile": "無効な Caddyfile",
+    "hostless_tls_conflict": "ホスト名のないサイトは、同じ HTTPS 設定にする必要があります。このサイトを「{{off}}」にするか、もう一方のサイトに \"tls internal\" を追加してください。"
   },
   "tls_mode": {
     "label": "HTTPS 証明書",

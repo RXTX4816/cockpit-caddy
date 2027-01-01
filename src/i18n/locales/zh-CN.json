@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "端口 {{port}} 已被服务器“{{server}}”使用。请改为在该服务器的标签页中添加路由。",
     "log_file_not_writable": "Caddy 无法写入日志文件“{{path}}”：{{error}}",
     "path_outside_sandbox": "caddy 服务处于沙箱中（systemd ReadWritePaths=），只能写入：{{allowed}}。“{{path}}”不在其中任何一个之内，因此无论文件权限如何，Caddy 都无法写入——请选择允许目录下的路径，或通过“systemctl edit caddy”将此路径添加到该单元的 ReadWritePaths= 中。",
-    "invalid_caddyfile": "无效的 Caddyfile"
+    "invalid_caddyfile": "无效的 Caddyfile",
+    "hostless_tls_conflict": "没有主机名的站点必须使用相同的 HTTPS 设置。请将此站点设为“{{off}}”，或在另一个站点中添加 \"tls internal\"。"
   },
   "tls_mode": {
     "label": "HTTPS 证书",

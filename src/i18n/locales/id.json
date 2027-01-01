@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Port {{port}} sudah dipakai oleh server \"{{server}}\". Tambahkan rute di tab server tersebut.",
     "log_file_not_writable": "Berkas log \"{{path}}\" tidak dapat ditulis oleh Caddy: {{error}}",
     "path_outside_sandbox": "Layanan caddy di-sandbox (systemd ReadWritePaths=) hanya ke: {{allowed}}. \"{{path}}\" berada di luar semuanya, jadi Caddy tidak akan pernah bisa menulis di sana apa pun izin berkasnya — pilih jalur di bawah salah satu direktori yang diizinkan, atau tambahkan jalur ini ke ReadWritePaths= unit melalui \"systemctl edit caddy\".",
-    "invalid_caddyfile": "Caddyfile tidak valid"
+    "invalid_caddyfile": "Caddyfile tidak valid",
+    "hostless_tls_conflict": "Situs tanpa nama host harus memakai pengaturan HTTPS yang sama. Atur situs ini ke \"{{off}}\", atau tambahkan \"tls internal\" ke situs yang lain."
   },
   "tls_mode": {
     "label": "Sertifikat HTTPS",

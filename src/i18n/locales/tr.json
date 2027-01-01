@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "{{port}} bağlantı noktası zaten \"{{server}}\" sunucusu tarafından kullanılıyor. Bunun yerine rotaları o sunucunun sekmesine ekleyin.",
     "log_file_not_writable": "\"{{path}}\" günlük dosyası Caddy tarafından yazılabilir değil: {{error}}",
     "path_outside_sandbox": "caddy hizmeti yalıtılmıştır (systemd ReadWritePaths=) ve yalnızca şunlara yazabilir: {{allowed}}. \"{{path}}\" bunların hepsinin dışında kalıyor, bu yüzden Caddy dosya izinlerinden bağımsız olarak oraya asla yazamaz — izin verilen dizinlerden birinin altında bir yol seçin ya da bu yolu \"systemctl edit caddy\" ile birimin ReadWritePaths= ayarına ekleyin.",
-    "invalid_caddyfile": "Geçersiz Caddyfile"
+    "invalid_caddyfile": "Geçersiz Caddyfile",
+    "hostless_tls_conflict": "Ana bilgisayar adı olmayan siteler aynı HTTPS ayarını paylaşmalıdır. Bu siteyi \"{{off}}\" olarak ayarlayın veya diğerine \"tls internal\" ekleyin."
   },
   "tls_mode": {
     "label": "HTTPS sertifikası",

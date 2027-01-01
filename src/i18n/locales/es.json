@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "El puerto {{port}} ya lo usa el servidor «{{server}}». Añada las rutas en la pestaña de ese servidor.",
     "log_file_not_writable": "Caddy no puede escribir en el archivo de registro «{{path}}»: {{error}}",
     "path_outside_sandbox": "El servicio caddy está aislado (systemd ReadWritePaths=) y solo puede escribir en: {{allowed}}. «{{path}}» queda fuera de todas ellas, así que Caddy nunca podría escribir ahí, sean cuales sean los permisos de los archivos: elija una ruta dentro de uno de los directorios permitidos o añada esta ruta a ReadWritePaths= de la unidad con «systemctl edit caddy».",
-    "invalid_caddyfile": "Caddyfile no válido"
+    "invalid_caddyfile": "Caddyfile no válido",
+    "hostless_tls_conflict": "Los sitios sin nombre de host deben compartir la misma configuración HTTPS. Pon este sitio en \"{{off}}\" o añade \"tls internal\" al otro."
   },
   "tls_mode": {
     "label": "Certificado HTTPS",

@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "პორტი {{port}} უკვე გამოიყენება სერვერის „{{server}}“ მიერ. ამის ნაცვლად მარშრუტები იმ სერვერის ჩანართში დაამატეთ.",
     "log_file_not_writable": "Caddy ვერ წერს ჟურნალის ფაილში „{{path}}“: {{error}}",
     "path_outside_sandbox": "caddy სერვისი sandbox-შია (systemd ReadWritePaths=) შეზღუდული მხოლოდ შემდეგით: {{allowed}}. „{{path}}“ ყველა მათგანის გარეთაა, ამიტომ Caddy იქ ვერასოდეს ჩაწერს ფაილის უფლებების მიუხედავად — აირჩიეთ გზა ერთ-ერთ დაშვებულ საქაღალდეში, ან დაამატეთ ეს გზა unit-ის ReadWritePaths=-ში „systemctl edit caddy“-ით.",
-    "invalid_caddyfile": "არასწორი Caddyfile"
+    "invalid_caddyfile": "არასწორი Caddyfile",
+    "hostless_tls_conflict": "ჰოსტის სახელის გარეშე საიტებს ერთი და იგივე HTTPS პარამეტრი უნდა ჰქონდეთ. აირჩიეთ ამ საიტისთვის \"{{off}}\" ან დაამატეთ მეორეს \"tls internal\"."
   },
   "tls_mode": {
     "label": "HTTPS სერტიფიკატი",

@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "المنفذ {{port}} مستخدم بالفعل من الخادم \"{{server}}\". أضف المسارات في تبويب ذلك الخادم بدلًا من ذلك.",
     "log_file_not_writable": "لا يستطيع Caddy الكتابة في ملف السجل \"{{path}}\": {{error}}",
     "path_outside_sandbox": "خدمة caddy معزولة (systemd ReadWritePaths=) ولا يمكنها الكتابة إلا في: {{allowed}}. يقع \"{{path}}\" خارجها جميعًا، لذا لن يتمكن Caddy أبدًا من الكتابة هناك مهما كانت أذونات الملفات — اختر مسارًا داخل أحد المجلدات المسموح بها، أو أضف هذا المسار إلى ReadWritePaths= الخاص بالوحدة عبر \"systemctl edit caddy\".",
-    "invalid_caddyfile": "ملف Caddyfile غير صالح"
+    "invalid_caddyfile": "ملف Caddyfile غير صالح",
+    "hostless_tls_conflict": "يجب أن تشترك المواقع التي ليس لها اسم مضيف في إعداد HTTPS واحد. اضبط هذا الموقع على \"{{off}}\"، أو أضف \"tls internal\" إلى الموقع الآخر."
   },
   "tls_mode": {
     "label": "شهادة HTTPS",

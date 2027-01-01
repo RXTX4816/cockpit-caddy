@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Poort {{port}} wordt al gebruikt door server \"{{server}}\". Voeg in plaats daarvan routes toe op het tabblad van die server.",
     "log_file_not_writable": "Caddy kan niet naar logbestand \"{{path}}\" schrijven: {{error}}",
     "path_outside_sandbox": "De caddy-service is via een sandbox (systemd ReadWritePaths=) beperkt tot: {{allowed}}. \"{{path}}\" valt buiten al deze paden, dus Caddy zou daar nooit kunnen schrijven, ongeacht de bestandsrechten — kies een pad binnen een van de toegestane mappen, of voeg dit pad via \"systemctl edit caddy\" toe aan ReadWritePaths= van de unit.",
-    "invalid_caddyfile": "Ongeldige Caddyfile"
+    "invalid_caddyfile": "Ongeldige Caddyfile",
+    "hostless_tls_conflict": "Sites zonder hostnaam moeten dezelfde HTTPS-instelling hebben. Zet deze site op \"{{off}}\" of voeg \"tls internal\" toe aan de andere."
   },
   "tls_mode": {
     "label": "HTTPS-certificaat",

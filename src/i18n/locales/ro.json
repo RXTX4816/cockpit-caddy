@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Portul {{port}} este deja folosit de serverul „{{server}}”. Adaugă în schimb rutele în fila acelui server.",
     "log_file_not_writable": "Caddy nu poate scrie în fișierul jurnal „{{path}}”: {{error}}",
     "path_outside_sandbox": "Serviciul caddy este izolat (systemd ReadWritePaths=) doar la: {{allowed}}. „{{path}}” se află în afara tuturor acestora, deci Caddy nu ar putea scrie niciodată acolo, indiferent de permisiunile fișierelor — alege o cale într-unul dintre directoarele permise sau adaugă această cale la ReadWritePaths= al unității prin „systemctl edit caddy”.",
-    "invalid_caddyfile": "Caddyfile invalid"
+    "invalid_caddyfile": "Caddyfile invalid",
+    "hostless_tls_conflict": "Site-urile fără nume de gazdă trebuie să aibă aceeași setare HTTPS. Setează acest site pe \"{{off}}\" sau adaugă \"tls internal\" la celălalt."
   },
   "tls_mode": {
     "label": "Certificat HTTPS",

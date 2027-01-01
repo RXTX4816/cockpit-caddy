@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Portti {{port}} on jo palvelimen \"{{server}}\" käytössä. Lisää reitit sen sijaan kyseisen palvelimen välilehdelle.",
     "log_file_not_writable": "Caddy ei voi kirjoittaa lokitiedostoon \"{{path}}\": {{error}}",
     "path_outside_sandbox": "caddy-palvelu on rajattu hiekkalaatikkoon (systemd ReadWritePaths=) vain näihin polkuihin: {{allowed}}. \"{{path}}\" on niiden kaikkien ulkopuolella, joten Caddy ei voisi koskaan kirjoittaa sinne tiedosto-oikeuksista riippumatta — valitse polku jonkin sallitun hakemiston alta tai lisää tämä polku yksikön ReadWritePaths=-asetukseen komennolla \"systemctl edit caddy\".",
-    "invalid_caddyfile": "Virheellinen Caddyfile"
+    "invalid_caddyfile": "Virheellinen Caddyfile",
+    "hostless_tls_conflict": "Sivustoilla, joilla ei ole isäntänimeä, on oltava sama HTTPS-asetus. Valitse tälle sivustolle \"{{off}}\" tai lisää toiseen \"tls internal\"."
   },
   "tls_mode": {
     "label": "HTTPS-varmenne",

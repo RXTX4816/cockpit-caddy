@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "La porta {{port}} è già usata dal server \"{{server}}\". Aggiungi invece le route nella scheda di quel server.",
     "log_file_not_writable": "Il file di log \"{{path}}\" non è scrivibile da Caddy: {{error}}",
     "path_outside_sandbox": "Il servizio caddy è confinato (systemd ReadWritePaths=) ai soli percorsi: {{allowed}}. \"{{path}}\" è fuori da tutti, quindi Caddy non potrebbe mai scriverci, a prescindere dai permessi dei file: scegli un percorso dentro una delle directory consentite oppure aggiungi questo percorso a ReadWritePaths= dell'unità con \"systemctl edit caddy\".",
-    "invalid_caddyfile": "Caddyfile non valido"
+    "invalid_caddyfile": "Caddyfile non valido",
+    "hostless_tls_conflict": "I siti senza nome host devono condividere la stessa impostazione HTTPS. Imposta questo sito su \"{{off}}\" oppure aggiungi \"tls internal\" all'altro."
   },
   "tls_mode": {
     "label": "Certificato HTTPS",

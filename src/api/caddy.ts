@@ -7,7 +7,7 @@ import { applyConfigChange, type FileChange } from "./configChange";
 import { listConfDFiles, readCaddyfile, writeCaddyfile } from "./systemd";
 import { externalHostList } from "./externalHosts";
 import { AdminRejectedError, adminTarget, switchAdminEndpoint, type AdminTarget } from "./adminSwitch";
-import { caddyErrorMessage } from "./caddyError";
+import { caddyErrorMessage, explainCaddyError } from "./caddyError";
 import { confSites, confSiteMaps } from "./confSites";
 import { mergeSnippetLists, parseSnippets } from "./snippets";
 import { withConfDImport, type RawBlock, extractRawBlocksFromCaddyfile, migrateCaddyfile, extractLogFilePaths, parseConfExternalAddresses, CONF_HEADER, findGlobalBlock } from "./caddyfileDocument";
@@ -237,7 +237,7 @@ export async function applyCaddyfileViaApi(content: string): Promise<void> {
       ? unixPost("/load", content, "text/caddyfile")
       : tcpPost("/load", content, "text/caddyfile"));
   } catch (e) {
-    throw new CaddyfileError(e instanceof Error ? e.message : String(e));
+    throw new CaddyfileError(explainCaddyError(e instanceof Error ? e.message : String(e)));
   }
   await notifyConfigChanged();
 }

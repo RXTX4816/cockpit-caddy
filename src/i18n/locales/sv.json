@@ -1181,7 +1181,8 @@
     "port_used_by_server_add": "Port {{port}} används redan av servern \"{{server}}\". Lägg till routes på den serverns flik i stället.",
     "log_file_not_writable": "Caddy kan inte skriva till loggfilen \"{{path}}\": {{error}}",
     "path_outside_sandbox": "caddy-tjänsten är sandlådebegränsad (systemd ReadWritePaths=) till endast: {{allowed}}. \"{{path}}\" ligger utanför alla dessa, så Caddy skulle aldrig kunna skriva där oavsett filbehörigheter — välj en sökväg under någon av de tillåtna katalogerna, eller lägg till den här sökvägen i enhetens ReadWritePaths= via \"systemctl edit caddy\".",
-    "invalid_caddyfile": "Ogiltig Caddyfile"
+    "invalid_caddyfile": "Ogiltig Caddyfile",
+    "hostless_tls_conflict": "Webbplatser utan värdnamn måste ha samma HTTPS-inställning. Ställ in den här webbplatsen på \"{{off}}\" eller lägg till \"tls internal\" på den andra."
   },
   "tls_mode": {
     "label": "HTTPS-certifikat",
